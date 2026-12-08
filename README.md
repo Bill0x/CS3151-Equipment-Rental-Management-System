@@ -151,7 +151,7 @@ The SRS v1.2 test catalogue maps `T-01` to `T-19` to the exact test names in the
 | Software Requirements Specification v1.2 | [PDF](docs/srs/EquRental_Final_SRS_v1.2.pdf) · [Word](docs/srs/EquRental_Final_SRS_v1.2.docx) |
 | Design diagrams (UML 2.5, DFD, ER) with sources | [Index](docs/diagrams/README.md) · [use case](docs/diagrams/01_use_case.png) · [class](docs/diagrams/02_class_domain.png) · [sequence](docs/diagrams/04_seq_uc1.png) · [state](docs/diagrams/07_state_equipment.png) · [activity](docs/diagrams/06_activity_uc2.png) · [DFD 0](docs/diagrams/08_dfd_level0.png) · [DFD 1](docs/diagrams/09_dfd_level1.png) · [ER](docs/diagrams/12_er_crowsfoot.png) · [Gantt](docs/diagrams/14_gantt.png) |
 | Business Model Canvas | [PDF](business-model-canvas/EquRental_BMC_Strategyzer.pdf) · [PNG](business-model-canvas/EquRental_BMC_Strategyzer.png) · [text](business-model-canvas/Business_Model_Canvas.md) |
-| Final presentation | [Slides](docs/presentation/EquRental_Final_Presentation.pptx) · [Slides with screenshots (PPTX)](docs/presentation/EquRental_Final_Presentation_With_Screenshots.pptx) · [PDF](docs/presentation/EquRental_Final_Presentation_With_Screenshots.pdf) |
+| Final presentation | [Slides v1.2 (PowerPoint)](docs/presentation/EquRental_Final_Presentation_v1.2.pptx) · [Slides v1.2 (PDF)](docs/presentation/EquRental_Final_Presentation_v1.2.pdf) |
 | Poster | [Pitch poster](docs/poster/EquRental_Final_Pitch_Poster.pdf) · [Pitch display](docs/poster/EquRental_Pitch_Display.pdf) |
 | Research paper | [PDF](docs/research-paper/CS3151_Research_Paper_EquRental.pdf) · [LaTeX](docs/research-paper/main.tex) · [bibliography](docs/research-paper/references.bib) |
 | Implementation notes | [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) |
