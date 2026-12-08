@@ -1,0 +1,68 @@
+digraph C { rankdir=TB; dpi=200; nodesep=0.25; ranksep=0.55; splines=true; node [shape=plaintext, fontname="DejaVu Sans", fontsize=9]; edge [color="#153653", arrowsize=0.6];
+subgraph cluster_s { label="Services (src/services)"; fontname="DejaVu Sans"; fontsize=10; color="#176B85";
+"RentalService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>RentalService</B></TD></TR><TR><TD ALIGN="LEFT">+search(query, scope, now)</TD></TR><TR><TD ALIGN="LEFT">+listOverdue(now)</TD></TR><TR><TD ALIGN="LEFT">+getDetails(id, now)</TD></TR><TR><TD ALIGN="LEFT">+create(actor, input)</TD></TR><TR><TD ALIGN="LEFT">+returnEquipment(actor, input, now)</TD></TR></TABLE>>];
+"PaymentService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>PaymentService</B></TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR><TR><TD ALIGN="LEFT">+getReceipt(id)</TD></TR><TR><TD ALIGN="LEFT">+record(actor, input)</TD></TR></TABLE>>];
+"EquipmentService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>EquipmentService</B></TD></TR><TR><TD ALIGN="LEFT">+search()</TD></TR><TR><TD ALIGN="LEFT">+searchAvailable()</TD></TR><TR><TD ALIGN="LEFT">+get()</TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+update()</TD></TR></TABLE>>];
+"MaintenanceService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>MaintenanceService</B></TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR><TR><TD ALIGN="LEFT">+start()</TD></TR><TR><TD ALIGN="LEFT">+complete()</TD></TR></TABLE>>];
+"CustomerService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>CustomerService</B></TD></TR><TR><TD ALIGN="LEFT">+search()</TD></TR><TR><TD ALIGN="LEFT">+get()</TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+update()</TD></TR></TABLE>>];
+"RequestService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>RequestService</B></TD></TR><TR><TD ALIGN="LEFT">+submit()</TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR><TR><TD ALIGN="LEFT">+setStatus()</TD></TR></TABLE>>];
+"AuthService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>AuthService</B></TD></TR><TR><TD ALIGN="LEFT">+login()</TD></TR></TABLE>>];
+"DashboardService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>DashboardService</B></TD></TR><TR><TD ALIGN="LEFT">+getSummary()</TD></TR></TABLE>>];
+"ReportService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>ReportService</B></TD></TR><TR><TD ALIGN="LEFT">+getReport()</TD></TR></TABLE>>];
+}
+subgraph cluster_r { label="Repositories (src/repositories)"; fontname="DejaVu Sans"; fontsize=10; color="#176B85";
+"RentalRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>RentalRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR><TR><TD ALIGN="LEFT">+findActiveByEquipmentId()</TD></TR><TR><TD ALIGN="LEFT">+markReturned()</TD></TR><TR><TD ALIGN="LEFT">+listOverdue()</TD></TR><TR><TD ALIGN="LEFT">+search()</TD></TR></TABLE>>];
+"EquipmentRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>EquipmentRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR><TR><TD ALIGN="LEFT">+search()</TD></TR><TR><TD ALIGN="LEFT">+searchAvailable()</TD></TR><TR><TD ALIGN="LEFT">+updateDetails()</TD></TR><TR><TD ALIGN="LEFT">+updateStatus(id, from, to)</TD></TR></TABLE>>];
+"PaymentRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>PaymentRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR><TR><TD ALIGN="LEFT">+sumForRental()</TD></TR></TABLE>>];
+"CustomerRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>CustomerRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR><TR><TD ALIGN="LEFT">+search()</TD></TR><TR><TD ALIGN="LEFT">+update()</TD></TR></TABLE>>];
+"MaintenanceRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>MaintenanceRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+completeOpen()</TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR></TABLE>>];
+"RequestRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>RequestRepository</B></TD></TR><TR><TD ALIGN="LEFT">+create()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR><TR><TD ALIGN="LEFT">+list()</TD></TR><TR><TD ALIGN="LEFT">+updateStatus()</TD></TR></TABLE>>];
+"UserRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>UserRepository</B></TD></TR><TR><TD ALIGN="LEFT">+findByEmail()</TD></TR><TR><TD ALIGN="LEFT">+findById()</TD></TR></TABLE>>];
+"CounterRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#E3EEF3"><B>CounterRepository</B></TD></TR><TR><TD ALIGN="LEFT">+nextValue(name)</TD></TR></TABLE>>];
+}
+"withTransaction()  «unit of work»" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#FFF8E1"><B>withTransaction()  «unit of work»</B></TD></TR><TR><TD ALIGN="LEFT">src/data/transaction.ts</TD></TR><TR><TD ALIGN="LEFT">TX_LOCK upsert, rollback on throw</TD></TR></TABLE>>];
+"AppError  «exception»" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#F4F8FB" COLOR="#176B85"><TR><TD BGCOLOR="#FFF8E1"><B>AppError  «exception»</B></TD></TR><TR><TD ALIGN="LEFT">+code</TD></TR><TR><TD ALIGN="LEFT">+field</TD></TR></TABLE>>];
+{rank=same; "RentalService" "PaymentService" "EquipmentService" "MaintenanceService" "CustomerService"}
+{rank=same; "RequestService" "AuthService" "DashboardService" "ReportService" "withTransaction()  «unit of work»" "AppError  «exception»"}
+"RentalService" -> "RequestService" [style=invis];
+"PaymentService" -> "AuthService" [style=invis];
+"EquipmentService" -> "DashboardService" [style=invis];
+"MaintenanceService" -> "ReportService" [style=invis];
+{rank=same; "RentalRepository" "EquipmentRepository" "PaymentRepository" "CustomerRepository"}
+{rank=same; "MaintenanceRepository" "RequestRepository" "UserRepository" "CounterRepository"}
+"RentalRepository" -> "MaintenanceRepository" [style=invis];
+"EquipmentRepository" -> "RequestRepository" [style=invis];
+"PaymentRepository" -> "UserRepository" [style=invis];
+"CustomerRepository" -> "CounterRepository" [style=invis];
+"RentalService" -> "RentalRepository";
+"RentalService" -> "EquipmentRepository";
+"RentalService" -> "CustomerRepository";
+"RentalService" -> "MaintenanceRepository";
+"RentalService" -> "CounterRepository";
+"PaymentService" -> "PaymentRepository";
+"PaymentService" -> "RentalRepository";
+"PaymentService" -> "CounterRepository";
+"EquipmentService" -> "EquipmentRepository";
+"EquipmentService" -> "MaintenanceRepository";
+"MaintenanceService" -> "EquipmentRepository";
+"MaintenanceService" -> "MaintenanceRepository";
+"MaintenanceService" -> "RentalRepository";
+"CustomerService" -> "CustomerRepository";
+"RequestService" -> "RequestRepository";
+"RequestService" -> "EquipmentRepository";
+"RequestService" -> "CounterRepository";
+"AuthService" -> "UserRepository";
+"DashboardService" -> "EquipmentRepository";
+"DashboardService" -> "CustomerRepository";
+"DashboardService" -> "PaymentRepository";
+"DashboardService" -> "RentalRepository";
+"ReportService" -> "EquipmentRepository";
+"ReportService" -> "PaymentRepository";
+"ReportService" -> "RentalRepository";
+"RentalService" -> "withTransaction()  «unit of work»" [style=dashed, constraint=false];
+"PaymentService" -> "withTransaction()  «unit of work»" [style=dashed, constraint=false];
+"EquipmentService" -> "withTransaction()  «unit of work»" [style=dashed, constraint=false];
+"MaintenanceService" -> "withTransaction()  «unit of work»" [style=dashed, constraint=false];
+"RequestService" -> "withTransaction()  «unit of work»" [style=dashed, constraint=false];
+"RentalService" -> "AppError  «exception»" [style=dashed, label="throws", fontsize=8, fontname="DejaVu Sans", constraint=false];
+}

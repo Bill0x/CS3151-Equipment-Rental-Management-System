@@ -1,0 +1,103 @@
+@startuml er_diagram
+!include common.iuml
+hide circle
+skinparam linetype ortho
+entity "User" as User {
+  * id : String <<PK>>
+  --
+  * email : String <<unique>>
+  * name : String
+  * passwordHash : String
+  * role : String (OWNER | CLERK)
+  * createdAt : DateTime
+}
+entity "Customer" as Customer {
+  * id : String <<PK>> (CUS-…)
+  --
+  * name : String
+  * phone : String
+  email : String
+  company : String
+  city : String
+  notes : String
+  * createdAt / updatedAt : DateTime
+}
+entity "Equipment" as Equipment {
+  * id : String <<PK>> (e.g. GEN-001)
+  --
+  * name : String
+  nameAr : String
+  * type : String
+  * status : String (AVAILABLE | RENTED | MAINTENANCE)
+  * dailyRate : Int (halalas)
+  description : String
+  * createdAt / updatedAt : DateTime
+}
+entity "Rental" as Rental {
+  * id : String <<PK>> (RNT-…)
+  --
+  * customerId : String <<FK>>
+  * equipmentId : String <<FK>>
+  * startAt : DateTime
+  * dueAt : DateTime
+  * agreedCharge : Int (halalas, >= 0)
+  * status : String (ACTIVE | RETURNED)
+  returnedAt : DateTime
+  returnCondition : String (GOOD | NEEDS_MAINTENANCE)
+  notes : String
+  * createdById : String <<FK>>
+  returnedById : String <<FK>>
+  * createdAt / updatedAt : DateTime
+}
+entity "Payment" as Payment {
+  * id : String <<PK>> (PAY-…)
+  --
+  * rentalId : String <<FK>>
+  * amount : Int (halalas, > 0)
+  * method : String (CASH | BANK_TRANSFER | CARD_TERMINAL)
+  * balanceAfter : Int (halalas)
+  reference : String
+  * paidAt : DateTime
+  * recordedById : String <<FK>>
+}
+entity "MaintenanceLog" as Maint {
+  * id : String <<PK>>
+  --
+  * equipmentId : String <<FK>>
+  reason : String
+  * source : String (MANUAL | RETURN | INITIAL)
+  rentalId : String (stored reference)
+  * startedAt : DateTime
+  completedAt : DateTime
+  startedById : String <<FK>>
+  completedById : String <<FK>>
+}
+entity "RentalRequest" as Req {
+  * id : String <<PK>> (REQ-…)
+  --
+  * equipmentId : String <<FK>>
+  * customerName : String
+  * customerPhone : String
+  * desiredStart / desiredEnd : DateTime
+  message : String
+  * status : String (NEW | CONTACTED | CLOSED)
+  * createdAt : DateTime
+}
+entity "Counter" as Counter {
+  * name : String <<PK>> (RNT | PAY | REQ | TX_LOCK)
+  --
+  * value : Int
+}
+Customer ||--o{ Rental : rents
+Equipment ||--o{ Rental : "is rented in"
+Rental ||--o{ Payment : "is paid by"
+Equipment ||--o{ Maint : "has"
+Equipment ||--o{ Req : "is requested in"
+User ||--o{ Rental : "creates / returns"
+User ||--o{ Payment : records
+User |o--o{ Maint : "starts / completes"
+note bottom of Rental
+  Partial unique index Rental_one_active_per_equipment:
+  at most one ACTIVE rental per equipmentId
+end note
+@enduml
