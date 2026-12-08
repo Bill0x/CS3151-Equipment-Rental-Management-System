@@ -1,0 +1,848 @@
+EFFAT UNIVERSITY / COLLEGE OF ENGINEERING
+
+EquRental
+Equipment Rental Management System
+A bilingual, focused rental workflow for Saudi SMEs
+
+Alaa Alqurashi • Faisal Alburti • Hashim Alsayed
+CS 3151 — Software Engineering | Group 08
+Dr. Passent Elkafrawy | 9 December 2026
+
+01 / INTRODUCTION
+
+One shared record instead of fragmented paperwork
+The operational problem: staff must know whether equipment is available right now.
+
+Current workflow
+
+EquRental
+
+Target users
+
+Paper forms, spreadsheets
+and separate payment
+records.
+
+One bilingual web application
+for equipment, customers,
+rentals, returns, payments and
+maintenance.
+
+Small and medium Saudi rental
+shops: owners, rental clerks
+and customers using the
+public catalog.
+
+Manual cross-checking
+causes duplicate
+commitments, forgotten
+returns and inaccurate
+balances.
+
+Scope: a local functional prototype; no online card checkout, automatic reminders or late fees.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+02
+
+02 / MARKET STUDY
+
+Core rental features already exist
+Lab 1 comparison of four established platforms; competitor evidence collected 13 September 2026.
+
+Capability
+
+Booqable
+
+EZRentOut
+
+Rentman
+
+Current RMS
+
+EquRental
+
+Availability / booking
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Search; inquiry
+
+Rentals / returns
+
+Yes
+
+Yes
+
+Yes
+
+Yes
+
+Implemented
+
+Invoices / payments
+
+Yes
+
+Yes
+
+Yes
+
+Invoices / deposits
+
+Payment records
+
+Maintenance
+
+Downtime
+
+Yes
+
+Repairs
+
+NV
+
+Implemented
+
+Overdue alerts
+
+NV
+
+Yes
+
+NV
+
+NV
+
+Overdue list
+
+Arabic / English staff UI NV
+
+NV
+
+NV
+
+NV
+
+Implemented
+
+NV = not verified in reviewed sources; it does not mean absent. EquRental is a prototype, not commercial feature parity.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+03
+
+03 / BUSINESS MODEL CANVAS
+
+A focused subscription for local rental shops
+Proposed business model — pricing and willingness to pay are not yet validated.
+
+Key partners
+
+Key activities
+
+Value proposition
+
+Hosting provider; local pilot shops
+
+Build, maintain, onboard, support
+
+Bilingual counter workflow;
+reliable status and balances
+
+Customer relationships
+
+Customer segments
+
+Key resources
+
+Onboarding guide; bilingual
+support
+
+SME owners, clerks and their
+customers
+
+Team, application code, database
+
+Channels
+
+Cost structure
+
+Revenue streams
+
+Browser-based staff app; public
+catalog
+
+Development, hosting, support
+
+Proposed monthly fee per shop
+
+Validation plan: offer a paid pilot at a stated price; measure conversion and renewal.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+04
+
+04 / SDGs AND VISION 2030
+
+Supporting digital SMEs in Saudi Arabia
+Design intention carried over from the midterm; no adoption or impact data yet.
+
+SDG 9 — Industry & Innovation
+
+SDG 8 and SDG 12
+
+Saudi Vision 2030
+
+Course SDG (syllabus). Small
+rental shops move from paper
+and spreadsheets to one
+shared digital record.
+
+SDG 8: supports SME
+productivity.
+
+SME growth and digital
+transformation; Monsha'at
+SME e-commerce support.
+Arabic/English tool for local
+shops.
+
+SDG 12: renting lets equipment
+be reused instead of bought;
+maintenance keeps items in
+service.
+
+Sources: sdgs.un.org/goals • vision2030.gov.sa • monshaat.gov.sa • Tripathi & Singh (2024), Sustainability 16(9)
+EQUIRENTAL / GROUP 08 / CS 3151
+
+05
+
+05 / TECHNICAL LITERATURE REVIEW
+
+Five studies inform the engineering decisions
+Targeted review of domain systems and established technical foundations; not a systematic review.
+
+Study
+
+Contribution
+
+EquRental application
+
+Aini & Mulyono (2022)
+
+Web-based heavy equipment rental
+system
+
+Centralize rental and equipment records
+
+Pariyadi et al. (2024)
+
+Rental and maintenance scheduling
+system
+
+Connect rental and maintenance status
+
+Gray (1981)
+
+Transaction concept
+
+Atomic rental / equipment state updates
+
+Sandhu et al. (2000)
+
+Unified role-based access control model
+
+Owner and clerk authorization
+
+Ababtain & Khan (2017)
+
+Arabic–English website usability
+framework
+
+Bilingual interface and RTL layout
+
+Domain studies are not Saudi market evidence. Full references in the appendix and SRS.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+06
+
+06 / IDENTIFIED GAPS
+
+The contribution is integration, not a new algorithm
+An applied engineering opportunity for Saudi SMEs, with market demand still unproven.
+
+Observed need / opportunity
+
+EquRental response
+
+Fragmented records and duplicate
+commitments
+
+Shared database; transactional availability check and unique activerental index
+
+Maintenance and overdue visibility
+
+Explicit equipment lifecycle; derived overdue list
+
+Different staff responsibilities
+
+Server-side role checks; owner-only maintenance
+
+Bilingual counter workflow
+
+Arabic / English dictionaries; RTL layout
+
+Simplicity and affordability
+
+Focused workflows; proposed transparent monthly price
+
+Next validation: local shop interviews, task usability, error rates and paid-pilot adoption.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+07
+
+07 / PERSONAS
+
+Three modeled stakeholder profiles
+Derived from Lab 2; these are personas, not interviewed participants.
+
+BUSINESS OWNER
+
+RENTAL CLERK
+
+CUSTOMER
+
+Ahmed Al-Harbi, 42
+
+Khalid Hassan, 27
+
+Omar Saleh, 31
+
+Track equipment, repairs,
+overdue items and
+payments.
+
+Check availability, rent and
+return equipment quickly;
+avoid manual errors.
+
+Find available equipment
+and rates; submit an
+inquiry.
+
+Daily • office computer or phone
+
+Throughout shift • counter
+
+Occasionally • smartphone
+
+Requirements process: 3 personas → 8 user stories → 19 functional requirements → 14 use cases.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+08
+
+08 / USER SCENARIOS
+
+One day at the rental counter
+Lab 2 usage scenarios; each maps to user stories and use cases (SRS 3.4).
+
+Ahmed — Business Owner
+
+Khalid — Rental Clerk
+
+Omar — Customer
+
+Opens the dashboard, spots
+an overdue generator, has an
+employee call the customer,
+then checks the day's
+payments.
+
+Searches for a power drill,
+confirms it is available, enters
+the customer and period,
+creates the rental; status
+becomes Rented.
+
+On his phone, finds a pressure
+washer, checks the rate and
+submits a two-day rental
+request.
+
+US-04, US-07 • UC-8, UC-5,
+UC-12
+
+US-01, US-02, US-08 • UC-3,
+UC-1, UC-4
+
+UC-10, UC-11 (inquiry only, no
+reservation)
+
+Literature gaps → stories: duplicate commitments → US-02; maintenance/overdue → US-03, US-04, US-06; roles → US-06; bilingual → NFR-1.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+09
+
+09 / USE CASE TITLES
+
+Nine Musts, three additional implemented use cases
+Original MoSCoW priorities preserved; optional scope deviations are documented.
+
+MUST / UC-1 to UC-9
+UC-1 Rent Equipment
+UC-2 Return Equipment
+UC-3 Search Available Equipment
+UC-4 Verify Equipment Availability
+UC-5 Record Payment
+UC-6 Manage Customer Records
+UC-7 Manage Equipment Records
+UC-8 View Overdue Rentals
+UC-9 Update Maintenance Status
+
+SHOULD / UC-10
+
+Browse Equipment Catalog
+
+COULD / UC-11 and UC-12
+Submit Rental Request; View Business Reports
+
+WON’T / UC-13 and UC-14
+Send Overdue Reminders; Pay Online by Card
+
+UC-11 is an inquiry, not a reservation; UC-12 provides aggregate reports to both staff roles.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+10
+
+10 / USE-CASE DIAGRAM
+
+Actors, use cases and relationships
+Lab 4 model: UC-1 and UC-11 «include» UC-4; UC-5 «extend»s UC-1 and UC-2. In the release, UC-11 does not run UC-4.
+
+Source: Final SRS v1.1, Figure 3.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+11
+
+11 / PROJECT PLAN
+
+Gantt chart by syllabus week
+Alaa: market & business • Faisal: requirements & coding • Hashim: design/UML & PM • everyone tests and writes.
+
+Source: Final SRS v1.1, Figure 1.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+12
+
+12 / CONTEXT DIAGRAM
+
+Three actors interact with one system
+Implemented context — no live payment gateway or notification provider.
+
+Source: Final SRS, Figure 1.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+13
+
+13 / CORE USE CASE — UML
+
+UC-1: Rent Equipment
+Authenticated clerk or owner; valid existing customer and equipment records.
+
+Success
+One active rental; item
+becomes Rented; ID and
+due time displayed.
+
+Exception
+Unavailable item, invalid
+fields or database conflict
+→ reject and roll back.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+14
+
+14 / DATA FLOW DIAGRAMS
+
+Level 0: what each actor exchanges with EquRental
+Context-level DFD derived from the server actions and services.
+
+Source: Final SRS v1.1, Figure 8.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+15
+
+15 / DATA FLOW DIAGRAMS
+
+Level 1: processes and data stores
+Processes 1.0–7.0 from the services; D1–D6 are database tables from prisma/schema.prisma.
+
+Source: Final SRS v1.1, Figure 9.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+16
+
+16 / ARCHITECTURE
+
+Layered modular monolith
+Next.js 15.5 • React 19 • TypeScript • Tailwind CSS 4 • Prisma 6.19 • SQLite
+
+Browser
+
+Presentation
+
+Services
+
+Repositories
+
+Data
+
+SQLite
+
+Owner / clerk /
+customer
+
+Pages + server
+actions
+
+Business rules /
+authorization
+
+Encapsulated data
+access
+
+Prisma + transactions
+
+Constraints +
+persistence
+
+Security
+
+Integrity
+
+Signed HS256 session cookie; bcrypt password
+hashes; staff role reloaded from database.
+
+Transaction lock row serializes writes;
+conditional status update and partial unique
+active-rental index.
+
+Local SQLite is appropriate for the classroom prototype, not a multi-server production deployment.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+17
+
+17 / CLASS DIAGRAM
+
+Implementation classes separate rules from persistence
+Selected classes and dependencies from the implemented service/repository structure.
+
+RentalService
+create()
+returnEquipment()
+
+RentalRepository
+
+PaymentService
+record()
+getReceipt()
+
+PaymentRepository
+
+EquipmentService
+searchAvailable()
+update()
+
+EquipmentRepository
+
+MaintenanceService
+start()
+complete()
+
+MaintenanceRepository
+
+Additional dependencies: RentalService also uses Equipment, Customer, Maintenance and Counter repositories;
+PaymentService also uses RentalRepository.
+
+Full class diagram and eight persistent data models are documented in the SRS.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+18
+
+18 / ER DIAGRAM
+
+Eight persistent models from prisma/schema.prisma
+Primary and foreign keys, crow's-foot cardinalities; partial unique index blocks a second active rental per item.
+
+Source: Final SRS v1.1, Figure 14.
+
+EQUIRENTAL / GROUP 08 / CS 3151
+
+19
+
+19 / DESIGN PATTERNS
+
+Why these patterns were implemented
+Each pattern maps to real code, not merely a proposed UML design.
+
+Repository
+
+Service Layer
+
+Unit of Work-style
+
+src/repositories/
+
+src/services/
+
+src/data/transaction.ts
+
+Encapsulates persistence and
+separates Prisma queries from
+business rules.
+
+Centralizes rental, payment
+and maintenance validation
+and orchestration.
+
+Groups writes into a
+transaction; exceptions roll
+back related state changes.
+
+Example: rental creation and equipment status update succeed together or neither is saved.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+20
+
+20 / UI/UX
+
+Designed around the daily rental counter
+Actual prototype screenshots captured on 8 December 2026; synthetic demonstration data.
+
+Staff dashboard · Rental clerk
+
+Public catalog · Customer
+
+Availability search, active rentals, overdue counts and
+balances.
+
+Search equipment, see daily rates and current availability.
+
+Shared staff interface with role-based controls · Arabic / English · Responsive layout · Live demo follows
+EQUIRENTAL / GROUP 08 / CS 3151
+
+21
+
+21 / VERIFICATION
+
+19 automated tests passing
+19 tests rerun and passing from the Drive source snapshot on 8 December 2026; T-01–T-19 mapped to use cases in SRS
+10.1.
+
+19
+
+2
+
+1.97 s
+
+PASS
+
+Tests passed
+
+Test files
+
+Suite duration
+
+Production build
+
+Covered business rules
+
+Evidence limitations
+
+Concurrent rentals; invalid dates; duplicate
+returns; overpayment; rollback; unauthorized
+maintenance.
+
+Local timing test only; no production load testing,
+cross-browser matrix or automated browser
+suite.
+
+ESLint and TypeScript checks also reported passing; non-blocking jose Edge Runtime warning noted.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+22
+
+22 / LIVE DEMONSTRATION
+
+Follow one generator through its complete lifecycle
+Open localhost:3000 on the demonstration Mac. Use seeded demo data.
+
+01
+
+Sign in as owner
+
+03
+
+Reject duplicate
+
+05
+
+Return item
+
+Search for GEN-001
+
+Attempt a second rental of GEN-001
+
+Choose Needs maintenance
+
+02
+
+Create rental
+
+04
+
+Record payment
+
+06
+
+Complete maintenance
+
+Confirm customer, dates and charge
+
+Display printable receipt and remaining balance
+
+Item is Available again; switch to Arabic
+
+Demonstrate the rejection and state transitions, not just the dashboard.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+23
+
+CONCLUSION
+
+EquRental delivers a working, localized prototype
+Applied engineering for a practical Saudi SME workflow.
+
+Delivered
+
+Next steps
+
+Bilingual staff app and public catalog
+
+Validate demand and pricing with real shops
+
+Rental integrity, payments and maintenance
+workflows
+
+Run broader usability, browser and load tests
+
+Requirements, UML and test evidence
+
+Strengthen privacy, backups and production
+deployment
+
+Questions? • Group 08
+EQUIRENTAL / GROUP 08 / CS 3151
+
+24
+
+APPENDIX / REFERENCES
+
+Academic references
+Publication details and DOIs are also listed in the final SRS.
+
+1. Aini, S., & Mulyono, H. (2022). Sistem Informasi Penyewaan Alat Berat Berbasis Web Pada PT. Akta Trisad.
+doi:10.33998/jurnalmanajemensisteminformasi.2022.7.2.1244.
+
+2. Pariyadi, Puad, L., & Gazali, G. (2024). Sistem Informasi Penyewaan dan Jadwal Maintenance Unit Alat Berat pada
+PT. XYZ Berbasis Web. doi:10.53564/fortech.v8i2.1533.
+
+3. Gray, J. (1981). The Transaction Concept: Virtues and Limitations. VLDB, 144–154.
+4. Sandhu, R., Ferraiolo, D., & Kuhn, R. (2000). The NIST Model for Role-Based Access Control: Towards a Unified
+Standard. doi:10.1145/344287.344301.
+
+5. Ababtain, M. A., & Khan, A. R. (2017). Towards a Framework for Usability of Arabic-English Websites. Procedia
+Computer Science, 109, 1010–1015. doi:10.1016/j.procs.2017.05.448.
+
+Market sources: Booqable, EZRentOut, Rentman, Current RMS and Capterra reviews (13 Sep 2026).
+EQUIRENTAL / GROUP 08 / CS 3151
+
+25
+
+APPENDIX / TRACEABILIT Y
+
+Requirements coverage at a glance
+Original requirement identifiers retained. Full acceptance criteria are in the SRS.
+
+User story
+
+Functional requirements
+
+Use case
+
+US-01 Available equipment
+
+ER-01–02
+
+UC-3
+
+US-02 Record rental
+
+ER-03–05
+
+UC-1, UC-4
+
+US-03 Record return
+
+ER-06–07
+
+UC-2
+
+US-04 View overdue
+
+ER-08–09
+
+UC-8
+
+US-05 Equipment records
+
+ER-10–11
+
+UC-7
+
+US-06 Maintenance
+
+ER-12–14
+
+UC-9
+
+US-07 Payments and receipts
+
+ER-15–17
+
+UC-5
+
+US-08 Customer records
+
+ER-18–19
+
+UC-6
+
+Six NFRs: localization, performance, portability, security, integrity, validity.
+EQUIRENTAL / GROUP 08 / CS 3151
+
+26
+
+
