@@ -1,0 +1,263 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do_}
+
+% Placeholders the group still has to fill in are printed in red.
+\newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+
+\lstdefinestyle{sqlstyle}{
+  language=SQL, basicstyle=\ttfamily\scriptsize, keywordstyle=\bfseries,
+  columns=fullflexible, breaklines=true, frame=single, framesep=2pt,
+  xleftmargin=4pt, xrightmargin=4pt, numbers=left, numberstyle=\tiny,
+  numbersep=4pt, aboveskip=2pt, belowskip=2pt, abovecaptionskip=2pt, belowcaptionskip=6pt, morekeywords={RETURNING,FOR,COMMIT,ROLLBACK,BEGIN}
+}
+
+\begin{document}
+
+\title{Keeping Rental Availability Consistent: A Transaction-Based Design and Evaluation Plan for EquRental, a Bilingual Equipment Rental System for Saudi SMEs}
+
+\author{
+\IEEEauthorblockN{Alaa Alqurashi}
+\IEEEauthorblockA{\textit{Computer Science Dept.} \\
+\textit{Effat University}\\
+Jeddah, Saudi Arabia}
+\and
+\IEEEauthorblockN{Faisal Alburti}
+\IEEEauthorblockA{\textit{Computer Science Dept.} \\
+\textit{Effat University}\\
+Jeddah, Saudi Arabia \\
+faalburti@effat.edu.sa}
+\and
+\IEEEauthorblockN{Hashim Alsayed}
+\IEEEauthorblockA{\textit{Computer Science Dept.} \\
+\textit{Effat University}\\
+Jeddah, Saudi Arabia}
+}
+
+\maketitle
+
+\begin{abstract}
+Small equipment rental shops in Saudi Arabia often track their items with paper forms, spreadsheets and separate payment notes. When two employees serve customers at the same time, the same item can be promised twice, and the recorded status of an item can drift away from what is really on the shelf. Commercial rental platforms offer availability tracking, but many features are paid add-ons and we could not confirm Arabic right-to-left staff screens in any of them. This paper describes how we plan to build EquRental, a simple Arabic/English web system for small and medium rental businesses, based on a real family rental business. Our main technique is to treat every rental and return as one atomic database transaction protected by row-level locking, backed by a database constraint that allows only one active rental per item, and to use a small status model (Available, Rented, Under maintenance) in which ``Overdue'' is computed from the due date instead of being stored. A bilingual interface that mirrors its layout for Arabic is our secondary contribution. The proposed evaluation combines simulated concurrent rentals (target: zero double bookings), acceptance tests traced to 19 SMART requirements, a 3-second response-time check, and a usability study using the System Usability Scale, task completion and task time with Arabic and English users from local shops. As no public dataset exists, we use synthetic rental data and anonymised pilot shop records. This is a proposed design and evaluation plan; no results are reported yet.
+\end{abstract}
+
+\begin{IEEEkeywords}
+equipment rental, concurrency control, database transactions, double booking, bilingual user interface, right-to-left, usability evaluation, SMEs, Saudi Arabia
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+An equipment rental shop sells time, not products. A generator that is out with one customer cannot be handed to another, and a pressure washer that came back broken should not be rented until it is repaired. The owner and counter staff must know, at any moment, which items are available, rented, late, or under repair. One of us grew up around a family rental business in Saudi Arabia, and we noticed that in this shop the information is spread over paper forms, a spreadsheet and separate payment records. Staff have to update and cross-check these by hand, and mistakes show up as booking conflicts, forgotten return dates, late payments and lost equipment.
+
+This situation is common among small and medium enterprises (SMEs). Saudi Vision 2030 places strong emphasis on growing SMEs and on digital transformation \cite{vision2030}, and a recent survey of Saudi SMEs found that awareness and preparation for digital tools affect the intention to adopt them, and that skills and government support are linked to better business performance \cite{tripathi2024}. For a small rental shop, a system is only worth adopting if it can be trusted: if the screen says an item is available, it must really be available.
+
+In our earlier market study we compared four dedicated rental platforms, Booqable, EZRentOut, Rentman and Current RMS \cite{booqable,ezrentout,rentman,currentrms}, and read public user reviews \cite{capterraBooqable,capterraEZ}. All four already cover availability, reservations, rentals, returns and invoicing, so ``an all-in-one rental system'' is not new by itself. The market study answered \emph{what} we should build. This paper answers \emph{how}: which technique we will use to keep rental data correct, why we chose it, and how we will test that it works.
+
+Our contributions are:
+\begin{itemize}
+\item a status model and data model for a small rental shop in which the stored item status can never disagree with the rental records, and in which ``Overdue'' is derived rather than stored;
+\item a transaction and concurrency-control design that prevents two clerks from renting the same item at the same moment, with a justification of pessimistic versus optimistic locking for this setting;
+\item a bilingual Arabic/English interface design that follows published findings on right-to-left (RTL) usability; and
+\item an evaluation plan with concrete metrics and targets, traced to our 19 SMART requirements (ER-01 to ER-19) and six non-functional requirements (NFR-1 to NFR-6).
+\end{itemize}
+
+Section~II reviews related work, Section~III states the problem, gap and research questions, Section~IV presents the approach, Section~V the evaluation plan, Section~VI the limitations, and Section~VII concludes.
+
+%=====================================================================
+\section{Background and Related Work}
+%=====================================================================
+\subsection{Commercial Rental Management Software}
+Table~\ref{tab:competitors} summarises the feature comparison from our market study. Booqable focuses on inventory, online bookings and payments, with plans that differ by features and number of users \cite{booqable}. EZRentOut links rentals, maintenance, damage and billing \cite{ezrentout}. Rentman covers equipment planning, returns, repairs and invoicing \cite{rentman}, and Current RMS targets audio-visual, production and event rental companies \cite{currentrms}.
+
+Public reviews give a picture of what users value and what they miss. Reviewers of Booqable praise easy setup and real-time availability tracking, and several say it helps them avoid double bookings; others complain that many features are paid add-ons \cite{capterraBooqable}. One reviewer notes that the platform does not support right-to-left languages on the customer website, another describes the automatic translation of the back end as poor, and a third reports that inventory sync sometimes lags when items are edited on several devices \cite{capterraBooqable}. EZRentOut reviewers value configurable inventory and accounting integration but mention inconvenience when converting between inventory types \cite{capterraEZ}. These are individual opinions, not a survey, but they suggest that correct availability, clear pricing and proper language support matter to small operators.
+
+\begin{table}[t]
+\caption{Feature Comparison From Our Market Study (Websites and Reviews, Accessed Sep. 2026)}
+\label{tab:competitors}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Feature & Booqable & EZRentOut & Rentman & Current RMS & EquRental\\
+\midrule
+Availability / reservations & Yes & Yes & Yes & Yes & Planned\\
+Rentals / returns & Yes & Yes & Yes & Yes & Planned\\
+Invoices / payments & Yes & Yes & Yes & Inv./deposits & Planned\\
+Maintenance / downtime & Downtime & Yes & Repairs & N.V. & Planned\\
+Overdue alerts & N.V. & Yes & N.V. & N.V. & Planned\\
+Arabic/English staff UI & N.V. & N.V. & N.V. & N.V. & Planned\\
+\bottomrule
+\multicolumn{6}{@{}p{0.96\columnwidth}@{}}{\tiny Yes = documented capability (may depend on plan). N.V. = not verified in the sources we reviewed, not necessarily absent. Planned = proposed EquRental feature.}
+\end{tabular}
+\end{table}
+
+\subsection{Rental Systems in the Literature}
+Academic and student papers on rental systems mostly describe features and the development process. For example, Andry \cite{andry2019} built a heavy equipment rental application with the eXtreme Programming method and reports on planning, design with CRC cards, coding, testing and release. In the rental-system papers we reviewed, we did not find a clear account of how simultaneous bookings are handled or any measurement of data consistency. Yet a rental system is a classic ``check, then act'' workflow: a clerk checks that an item is free and then records the rental, and another clerk can act in between.
+
+\subsection{Transactions and Concurrency Control}
+Database transactions are the standard tool for this problem. Haerder and Reuter described the ACID properties (atomicity, consistency, isolation and durability) that a transaction should have \cite{haerder1983}. Atomicity means that a rental record and the matching status change are saved together or not at all, which is exactly our NFR-5. Isolation means that concurrent transactions do not see each other's half-finished work.
+
+Bernstein and Goodman surveyed the two main families of concurrency control: locking, especially two-phase locking, and timestamp ordering \cite{bernstein1981}. Kung and Robinson proposed the optimistic alternative, in which a transaction works without locks and is validated just before it commits; it is rolled back if a conflict is found \cite{kung1981}. They argued that the optimistic approach suits workloads where conflicts are rare. Berenson et al. showed that the SQL isolation levels are easy to misunderstand and that weaker levels, including snapshot isolation, still allow anomalies such as lost updates and write skew \cite{berenson1995}. So simply wrapping code in a transaction is not enough; the isolation level and locking must match the rule being protected.
+
+Bailis et al. examined open-source Ruby on Rails projects and found that most of them enforce integrity rules, such as uniqueness, inside the application instead of inside the database, and that several of these ``feral'' checks can be broken by concurrent requests \cite{bailis2015}. Warszawski and Bailis then analysed 12 popular e-commerce applications and verified 22 concurrency attacks that could corrupt store inventory or over-spend gift cards \cite{warszawski2017}. Renting the last available item twice is the same kind of bug. Modern databases such as PostgreSQL provide row-level locks (\texttt{SELECT \dots{} FOR UPDATE}) for this purpose \cite{pglocking}.
+
+\subsection{Bilingual and Right-to-Left Usability}
+ISO 9241-11 defines usability as the extent to which specified users can reach specified goals with effectiveness, efficiency and satisfaction in a given context of use \cite{iso9241}. For Arabic users, layout direction is part of that context. Ababtain and Khan noted the lack of a standard framework for Arabic/English bilingual websites and proposed usability issues for one, based on a survey of 200 people and observation of 36 participants \cite{ababtain2017}. Salmer\'on et al. found that native Arabic speakers rated Arabic websites more positively when the menu was on the right, while menu side made no difference for English pages \cite{salmeron2017}. Goldenberg and Tractinsky reviewed bidirectional interfaces and surveyed 234 bidirectional-language speakers; they found that many interface elements use direction inconsistently and that users' preferences do not always match vendor guidelines \cite{goldenberg2021}. The W3C recommends declaring direction in the HTML markup with the \texttt{dir} attribute rather than only in style sheets \cite{w3cdir}.
+
+\subsection{Requirements and Evaluation Instruments}
+Our requirements follow the SMART idea of Mannion and Keepence (specific, measurable, attainable, realisable, traceable) \cite{mannion1995}, in the course variant specific, measurable, achievable, relevant and time-bound. Gotel and Finkelstein showed that weak traceability between requirements and later artefacts is a major source of problems \cite{gotel1994}, which is why we trace each test to a requirement. For perceived usability, the System Usability Scale (SUS) is a ten-item questionnaire that gives a score from 0 to 100 \cite{brooke1996}. Bangor et al. analysed thousands of SUS responses and found it reliable and useful for comparing systems \cite{bangor2008}, and Lewis reviewed its history and the common benchmark that an average score is about 68 \cite{lewis2018}. A translated and psychometrically checked Arabic version (A-SUS) is available \cite{alghannam2018}.
+
+%=====================================================================
+\section{Problem, Gap and Research Questions}
+%=====================================================================
+\subsection{Problem Statement}
+A small rental shop typically has one owner and one to five counter staff who may serve customers in parallel, from the counter computer and from their phones. The data they share must satisfy three rules, taken from our requirements:
+\begin{itemize}
+\item[\textbf{I1}] \emph{One active rental per item.} An item never has more than one unreturned rental (ER-04, NFR-6).
+\item[\textbf{I2}] \emph{Status agrees with records.} An item is Rented if and only if it has an active rental; a rental and its status change are saved together or not at all (ER-05, ER-07, NFR-5).
+\item[\textbf{I3}] \emph{Overdue is never stale.} A rental is overdue exactly when it is unreturned and its due time has passed (ER-08), and a rented item cannot be manually set to Available or Under maintenance (ER-14).
+\end{itemize}
+With paper or a shared spreadsheet, nothing enforces these rules. With a naive web system the rules can still be broken. If two clerks open the same generator at the same time, both screens show ``Available'', both clerks press Confirm, and both rentals are saved. This is a time-of-check to time-of-use race, and it is the software version of the booking conflicts our personas complained about.
+
+\subsection{Gap}
+The gap we address has three parts. First, commercial platforms are closed systems: they advertise availability tracking, but they do not document how it behaves under concurrent use, at least one reviewer reports sync lag across devices \cite{capterraBooqable}, and our market study could not verify an Arabic RTL staff interface for any of them. Second, the rental-system papers we reviewed describe features and development methods but do not evaluate consistency under simultaneous use \cite{andry2019}. Third, the concurrency-control literature is general \cite{bernstein1981,kung1981,berenson1995} and shows that real web applications often get it wrong \cite{bailis2015,warszawski2017}, but we found no work that applies and tests it for a low-cost, bilingual system aimed at small Saudi rental shops.
+
+\subsection{Research Questions}
+\textbf{RQ1 (main):} Can a low-cost web system for small rental shops guarantee invariants I1 to I3, so that no item is ever rented twice and the shown status always matches the rental records, even when several clerks work at the same time, while still confirming each rental or return within 3 seconds?
+
+\textbf{RQ2 (secondary):} Can the same system be used effectively, efficiently and with satisfaction by both Arabic-speaking and English-speaking shop staff, with no large difference between the two language versions?
+
+%=====================================================================
+\section{Proposed Approach}
+%=====================================================================
+\subsection{Architecture}
+EquRental is a three-tier web application. The presentation tier is a responsive web interface for staff (desktop and phone browsers, NFR-3) and a public catalog for customers. The application tier exposes operations such as \emph{rent}, \emph{return}, \emph{record payment} and \emph{set maintenance}, and only accepts them from logged-in staff (NFR-4). The data tier is a relational database; we plan to use PostgreSQL because it is free, widely hosted and supports row-level locking and partial unique indexes \cite{pglocking}. The key design decision is that every rule in I1 to I3 is enforced in the database transaction, not only in the browser or the application code, following the lesson from \cite{bailis2015}.
+
+\subsection{Data Model}
+The main tables follow our domain model from the UML lab. \textbf{Equipment} holds \texttt{equipment\_id}, \texttt{name\_ar}, \texttt{name\_en}, \texttt{type}, \texttt{daily\_rate}, \texttt{status} and a \texttt{version} number. \textbf{Customer} holds an ID, name and phone (ER-18). \textbf{Rental} holds the customer, the item, the staff member, start and due times, the agreed charge, and, once returned, the return time and the condition (Good or Needs maintenance). \textbf{Payment} and \textbf{Receipt} store payments against a rental; the balance is the agreed charge minus all payments (ER-16). Validity rules from NFR-6 become database constraints: \texttt{CHECK} constraints limit the status and the return condition to their fixed lists and require \texttt{due\_at > start\_at} and \texttt{agreed\_charge >= 0}. Most importantly, a partial unique index on \texttt{rental(equipment\_id)} restricted to rows \texttt{WHERE returned\_at IS NULL} makes I1 impossible to break, even if the application code has a bug.
+
+\subsection{Derived Status Model}
+Fig.~\ref{fig:status} shows the item life cycle. We keep only three stored states. Storing ``Overdue'' would need a background job to flip the status at the right moment, and such a job could fail or run late. Instead, the overdue list is computed whenever it is opened, using \texttt{returned\_at IS NULL AND due\_at < now()} (ER-08), so it cannot be stale. Future reservations are not part of this release (see Section~VI). The only ways to leave Rented are through the return transaction, which sets the item to Available or Under maintenance depending on the recorded condition (ER-07). Manual maintenance changes are allowed only between Available and Under maintenance (ER-12, ER-13), and the update includes the condition \texttt{status <> 'Rented'}, so it has no effect on a rented item (ER-14).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig_status.pdf}
+\caption{Equipment status model. Only three states are stored; Overdue is computed from the due time of the active rental.}
+\label{fig:status}
+\end{figure}
+
+\subsection{Transaction and Concurrency-Control Technique}
+Listing~\ref{lst:rent} shows the rent operation. It runs as one transaction. Lines~2--3 lock the item's row; any other transaction that tries to lock the same row must wait until this one commits or rolls back. After the lock is held, the status is re-checked (ER-04). If the item is not Available the transaction is rolled back and the clerk sees ``Equipment not available''. Otherwise the rental is inserted and the status is set to Rented in the same transaction (ER-05). If any step fails, for example because the network drops or a constraint is violated, the database rolls everything back, so neither change is saved (NFR-5).
+
+\begin{lstlisting}[style=sqlstyle,caption={Rent operation (simplified). Parameters come from the rental form.},label={lst:rent},float=t]
+BEGIN;
+SELECT status FROM equipment
+  WHERE equipment_id = :eq FOR UPDATE;
+-- if status <> 'Available': ROLLBACK, show message
+INSERT INTO rental (equipment_id, customer_id, staff_id,
+                    start_at, due_at, agreed_charge)
+  VALUES (:eq, :cust, :staff, :start, :due, :charge)
+  RETURNING rental_id;
+UPDATE equipment SET status = 'Rented',
+       version = version + 1
+  WHERE equipment_id = :eq;
+COMMIT;
+\end{lstlisting}
+
+Fig.~\ref{fig:sequence} shows what happens when two clerks confirm the same item at almost the same time. Clerk~B waits for the lock, then reads Rented and is rejected. The return operation is symmetric: it locks the item and the active rental, records the return time and condition, closes the rental and sets the new status in one transaction (ER-06, ER-07).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/fig_sequence.pdf}
+\caption{Two clerks try to rent item E17 at the same time. The row lock serialises the transactions, so exactly one active rental is created (ER-04, ER-05); if any step of A fails, everything is rolled back (NFR-5).}
+\label{fig:sequence}
+\end{figure}
+
+\emph{Why pessimistic locking for rent and return?} An optimistic version of the same operation would read the item and its \texttt{version}, and then run \texttt{UPDATE equipment SET status='Rented', version=version+1 WHERE equipment\_id=:eq AND version=:v AND status='Available'}, treating ``zero rows updated'' as a conflict \cite{kung1981}. Both approaches are correct if implemented carefully. We chose the locking version for rent and return for three reasons. (1)~The transaction is very short (a few statements, no user input while the lock is held), so waiting time is tiny. (2)~In a shop with a handful of clerks, conflicts are rare, so the main argument for optimistic control, avoiding lock overhead under high load, does not apply strongly. (3)~The code follows the business rule step by step (lock, check, change), which is easier for our team to review and test.
+
+\emph{Where we use optimistic control.} Editing an equipment or customer record (ER-11, ER-19) is different: a clerk may keep a form open for minutes, and holding a database lock during that time would block others. For these forms we store the \texttt{version} when the form opens and update with \texttt{WHERE version = :v}. If someone else saved first, the clerk is told that the record changed and is shown the new values. This avoids lost updates \cite{berenson1995} without long locks.
+
+\emph{Defence in depth.} If a future developer forgets the lock, the partial unique index still refuses a second active rental for the same item. Transactions run at PostgreSQL's default Read Committed level, where the explicit row lock protects the check-then-act step \cite{pglocking}; the Serializable level with automatic retry is an alternative we will compare in testing.
+
+\begin{table}[!t]
+\caption{Evaluation Plan Summary}
+\label{tab:eval}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{1.95cm}@{}}
+\toprule
+ID & Method & Metric & Target\\
+\midrule
+E1 (RQ1) & Simulated concurrent rentals and returns; fault injection & Double bookings; I1--I3 violations from audit queries & 0 in all runs\\
+E2 (RQ1) & Acceptance tests traced to ER-01..19, NFR-1..6 & Pass rate of Must requirements & 100\%\\
+E3 (RQ1) & Timed rent/return under load & 95th-percentile confirmation time & $\le$ 3 s (NFR-2)\\
+E4 (RQ2) & Usability study, 2--3 shops, Arabic and English users & SUS / A-SUS score; task completion; time on task; errors & Mean SUS $\ge$ 68; completion $\ge$ 90\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bilingual Arabic/English Interface}
+NFR-1 requires every screen in Arabic and English, with a right-to-left layout for Arabic. Our design has five parts. (1)~All interface text lives in two resource files (Arabic and English) keyed by message IDs, so no label is hard-coded; a check in our test suite fails if a key is missing in either file. (2)~The page root sets \texttt{lang} and \texttt{dir="rtl"} or \texttt{dir="ltr"} in the HTML markup, as the W3C recommends \cite{w3cdir}, and the style sheets use logical properties (for example \texttt{margin-inline-start}) so that the whole layout mirrors without a second style sheet. (3)~In Arabic the main navigation sits on the right, which matches the preference found by Salmer\'on et al. \cite{salmeron2017}. (4)~Equipment IDs, phone numbers, prices and dates are wrapped as isolated left-to-right fragments inside Arabic text, because mixed-direction items are a known source of confusion \cite{goldenberg2021}. (5)~Equipment names are stored in both languages (\texttt{name\_ar}, \texttt{name\_en}), and each staff member's language choice is saved with the account. Errors from the database layer, such as ``Equipment not available'', are mapped to message IDs so they also appear in the chosen language.
+
+%=====================================================================
+\section{Evaluation Plan}
+%=====================================================================
+Table~\ref{tab:eval} links each research question to its method, metric and target. We describe the datasets first and then the four evaluations E1 to E4.
+
+
+
+\subsection{Datasets}
+We found no public dataset of equipment rental transactions, let alone for Saudi shops, so we use two sources.
+
+\emph{D1, synthetic data.} A generator script will create about 200 items of typical types (generators, drills, pressure washers, scaffolding, compressors) with Arabic and English names, about 500 fictitious customers, and about six months of rentals with realistic durations (from a few hours to several weeks). It will deliberately include edge cases: late returns, items sent to maintenance, partial payments, and items with no rentals. Because the data is generated, the expected state of every item is known, so it serves as a test oracle for E1 and E2; the script and its seed will be kept in our repository.
+
+\emph{D2, pilot shop records.} With the owner's permission, we will transcribe three months of rental records from the family rental business that inspired the project, replacing customer names and phone numbers with codes before they leave the shop. D2 is used to check that the data model can hold real cases (for example, odd rental durations) and to build realistic tasks for E4. It is not used to make statistical claims.
+
+\subsection{E1: Concurrency and Double-Booking Tests}
+A test harness will start $N$ simulated clerks ($N = 2, 5, 10, 50$) who try to rent the \emph{same} item at the same moment, using a barrier so the requests really overlap. Each setting is repeated 1{,}000 times. A mixed workload also runs random rent, return and maintenance operations on D1 for ten minutes. After every run, SQL audit queries check I1 (no item with two active rentals), I2 (status Rented exactly for items with an active rental) and I3 (overdue list equals the set of unreturned past-due rentals). We will run three variants: a deliberately naive version that checks and inserts without a lock, our locking version, and the optimistic version. We expect the naive version to produce double bookings, which shows the test can detect the problem; the target for the other two is zero double bookings and zero invariant violations. We also report rejected attempts and average lock-wait time. Finally, we inject faults by aborting a transaction after the insert and before the status update, and check that neither change remains (ER-05, NFR-5).
+
+\subsection{E2: Requirement-Based Acceptance Tests}
+Each of ER-01 to ER-19 already has a verification sentence written during our requirements lab, for example ``one rental exists and the item is Rented; a failed operation leaves neither change saved'' for ER-05. We will turn each sentence into at least one automated acceptance test, plus negative tests for invalid input (due time before start, negative charge, overpayment, duplicate equipment ID). A traceability matrix will link every test to its requirement and use case \cite{gotel1994}. NFRs get their own checks: every screen in both languages with the correct \texttt{dir} value (NFR-1), the main tasks in the listed browsers (NFR-3), and a rent call without a staff session (NFR-4). The metric is the pass rate per requirement, with a target of 100\% for the nine Must use cases before the usability study starts.
+
+\subsection{E3: Response Time}
+NFR-2 asks that a rental or return confirmation appear within 3 seconds after the clerk confirms. With D1 loaded on a low-cost cloud server similar to what a small shop would pay for, we will send rent and return requests from 1, 5 and 10 concurrent simulated clerks and measure the time from the confirm action to the displayed result. We will report the median and 95th percentile; the target is a 95th percentile of at most 3 seconds.
+
+\subsection{E4: Usability Study With Arabic and English Users}
+\emph{Participants.} We plan to recruit owners and counter staff from two to three local rental shops, aiming for 8--12 participants with both Arabic-preferring and English-preferring users. Participation is voluntary and follows the university's ethics guidance.
+
+\emph{Tasks.} Each participant completes five tasks built from our use cases and D2: T1 find an available pressure washer (UC-3); T2 rent it to an existing customer for two days (UC-1); T3 record a return with condition Needs maintenance (UC-2); T4 find the overdue rentals and the customer's phone number (UC-8); and T5 record a partial payment and print the receipt (UC-5). Participants use their preferred language; where time allows, a subgroup repeats two tasks in the other language, with the order counterbalanced.
+
+\emph{Measures.} We record task completion (success without help), time on task, and errors such as choosing the wrong item. After the tasks, participants fill in the SUS \cite{brooke1996}, in English, or the Arabic A-SUS \cite{alghannam2018}. We will interpret scores against the common benchmark of about 68 \cite{bangor2008,lewis2018}. Our targets are a mean SUS of at least 68 for each language group and a task completion rate of at least 90\%. With a small sample, we report descriptive statistics and comments, and treat language differences as indications, not proven effects.
+
+%=====================================================================
+\section{Discussion and Limitations}
+%=====================================================================
+The main idea of our design is that correctness should not depend on careful clerks or perfect application code. The lock, the transaction and the unique index each protect I1, so a bug in one layer is caught by another, as the warnings in \cite{bailis2015,warszawski2017} suggest. The cost is a few milliseconds of waiting in the rare case that two clerks pick the same item.
+
+There are several limitations. First, this paper presents a proposed design and plan; the system is not yet built and we report no results. Second, this release handles only immediate counter rentals of one item each. Future reservations need a different rule (booked date ranges must not overlap), which requires range-based constraints and is left for future work, as are multi-item rentals such as a generator with cables. Third, the synthetic data in D1 is shaped by our own assumptions, and D2 comes from a single family-related business, which may bias the tasks. Fourth, the usability sample will be small and drawn from shops we can reach, so the SUS results cannot be generalised to all Saudi rental businesses. Fifth, our market evidence comes from websites and public reviews; we have not yet interviewed shop owners about pricing or bilingual demand. Finally, the design assumes one database server and a working internet connection; offline use is not supported.
+
+%=====================================================================
+\section{Conclusion and Future Work}
+%=====================================================================
+This paper moved our EquRental project from \emph{what} to build to \emph{how} to build and test it. The core problem is keeping equipment availability correct when several people use the system at once. Our answer is to make every rental and return one atomic transaction that locks the item, to back this with a database constraint that allows only one active rental per item, and to compute Overdue instead of storing it. Around this core we designed a bilingual interface that mirrors properly for Arabic. We also proposed an evaluation that can show whether the design works: concurrency tests with a target of zero double bookings, acceptance tests traced to every SMART requirement, a 3-second response-time check, and a usability study with Arabic and English users.
+
+Next, we will interview two to three local shops, implement the nine Must use cases, and run E1 to E4. Later work includes future-date reservations, multi-item rentals, automatic reminders (UC-13) and online card payment (UC-14).
+
+\section*{Acknowledgment}
+We thank Dr. Passent Elkafrawy for her guidance in CS3151, and the family rental business that shared its daily workflow with us.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

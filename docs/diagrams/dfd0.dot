@@ -1,0 +1,14 @@
+digraph DFD0 {
+  rankdir=LR; dpi=200; fontname="DejaVu Sans"; nodesep=0.5; ranksep=1.2;
+  node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=9, color="#153653"];
+  clerk [shape=box, style=filled, fillcolor="#E3EEF3", color="#176B85", label="Rental clerk"];
+  owner [shape=box, style=filled, fillcolor="#E3EEF3", color="#176B85", label="Business owner"];
+  cust  [shape=box, style=filled, fillcolor="#E3EEF3", color="#176B85", label="Customer"];
+  sys [shape=circle, style=filled, fillcolor="#153653", fontcolor=white, width=1.6, label="0\nEquRental\nsystem"];
+  clerk -> sys [label="customer details, rental details,\nreturn time + condition, payment"];
+  sys -> clerk [label="availability, rental ID + due time,\nreceipt, overdue list"];
+  owner -> sys [label="maintenance start / complete,\nequipment records"];
+  sys -> owner [label="reports, balances,\noverdue list"];
+  cust -> sys [label="catalog search,\nrental inquiry"];
+  sys -> cust [label="equipment + daily rates"];
+}
