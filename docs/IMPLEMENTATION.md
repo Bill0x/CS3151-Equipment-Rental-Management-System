@@ -2,6 +2,8 @@
 
 Course project for Effat University, CS 3151, Group 8. This document describes the code that is in the repository, not a planned design.
 
+> **Repository status.** This document describes the full application as built and walked through on 8 December 2026. The version of the code in this repository contains the data layer, repositories, services, server actions, authentication, the public catalog (`/`) and the sign-in page (`/login`), plus the staff shell layout in `src/app/(staff)/layout.tsx`. The staff pages under `src/app/(staff)/` (dashboard, equipment, customers, rentals, overdue, payments, maintenance, requests, reports, settings) are not in this repository yet, so those screens cannot be opened from a fresh clone. Everything below that refers to staff screens describes the intended and previously demonstrated behaviour.
+
 ## Stack
 
 - Next.js 15.5 App Router, React 19, TypeScript
@@ -170,13 +172,20 @@ Balance is `agreedCharge` minus the sum of payments. A payment must be greater t
 
 ## Tests
 
-Command: `npx vitest run` on 8 December 2026.
+Command: `npm test` (Vitest 3.2). The suite migrates a throwaway SQLite database (`prisma/test.db`, git-ignored) before every test file and runs files one at a time.
 
-Result: 2 files passed, 19 tests passed. Vitest reported version 3.2.7. Total duration on that run was 1.97 seconds, including migration setup.
+Result on 8 December 2026: 11 files, 111 tests, all passing; `npm run lint` and `npm run typecheck` are clean. See the Testing section of the README for the file layout.
 
-Covered cases include invalid and equal rental dates, a negative charge, a zero charge, a missing customer, equipment under maintenance, a second rental of the same item, two concurrent create attempts, overdue selection, a duplicate return, an invalid return condition, a return before the start, a return in the future, transaction rollback when an equipment status check fails, a zero payment, an overpayment, a later receipt leaving the first receipt's remaining balance unchanged, customer and equipment id stability, a clerk blocked from maintenance even if the token says owner, an unsigned session, and the SQLite unique and check constraints.
+| Layer | Files | What is covered |
+| --- | --- | --- |
+| Business rules (SRS T-01 to T-16) | `tests/business-rules.test.ts` | Rental creation and return rules, concurrency, rollback, overdue selection, payments, ID stability, owner-only maintenance, login, SQLite constraints |
+| Money (SRS T-17 to T-19) | `tests/money.test.ts` | SAR to halalas parsing and formatting |
+| Unit | `tests/unit/*.test.ts` | Date and time handling in Riyadh time, billing days, identifiers, phone and name cleaning, form helpers, SAR edge cases, domain type guards, error codes, signed session tokens |
+| Integration (temporary SQLite) | `tests/integration/*.test.ts` | Payments and receipts, equipment status life cycle, maintenance, availability search, overdue, dashboard and report totals, customer and equipment validation, public rental requests, authentication and actor lookup |
 
-In an earlier verbose run the same day, the single test "completes one create and one return locally in under three seconds" was reported at 16ms. That supports NFR-2 for one local operation only.
+The test names `T-01` to `T-19` in the SRS v1.2 test catalogue are the exact names of the tests in `tests/business-rules.test.ts` and `tests/money.test.ts`; those tests were not renamed. The additional tests are labelled "related SRS test T-xx" in their `describe` titles only where they extend the same requirement.
+
+One test, "completes one create and one return locally in under three seconds", supports NFR-2 for a single local operation only. It is not a load test.
 
 ## Seed
 
