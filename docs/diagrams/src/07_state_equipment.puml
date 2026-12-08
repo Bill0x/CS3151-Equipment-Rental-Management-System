@@ -1,0 +1,33 @@
+@startuml 07_state_equipment
+!include style.iuml
+hide empty description
+title EquRental - UML State Machine: Equipment.status
+state c <<choice>>
+[*] --> c : createEquipment
+c --> Available : [initialStatus = AVAILABLE]
+c --> Maintenance : [initialStatus = MAINTENANCE] / log (INITIAL)
+state Available : entry / listed in availability search
+state Rented {
+  state "On time" as OnTime
+  state "Overdue" as Overdue
+  [*] --> OnTime
+  OnTime --> Overdue : when(now > dueAt)
+}
+state Maintenance : entry / MaintenanceLog opened
+Available --> Rented : confirmRental [no ACTIVE rental] / create Rental
+Rented --> Available : returnEquipment [condition = GOOD] / close Rental
+Rented --> Maintenance : returnEquipment [condition = NEEDS_MAINTENANCE] / close Rental, log (RETURN)
+Available --> Maintenance : startMaintenance [actor.role = OWNER] / log (MANUAL)
+Maintenance --> Available : completeMaintenance [actor.role = OWNER] / set completedAt
+note right of Rented
+  Overdue is derived (not stored):
+  ACTIVE rental with dueAt < now.
+  Manual status changes are rejected
+  while a rental is ACTIVE (ER-14).
+end note
+note bottom of Available
+  "Reserved" is not a state in the implemented
+  release: a RentalRequest (UC-11) is a
+  non-binding inquiry and does not change status.
+end note
+@enduml

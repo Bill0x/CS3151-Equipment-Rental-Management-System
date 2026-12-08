@@ -1,0 +1,123 @@
+@startuml 02_class_domain
+!include style.iuml
+skinparam classAttributeIconSize 0
+hide circle
+title EquRental - UML Class Diagram: Domain Model (prisma/schema.prisma)
+enum Role <<enumeration>> {
+  OWNER
+  CLERK
+}
+enum EquipmentStatus <<enumeration>> {
+  AVAILABLE
+  RENTED
+  MAINTENANCE
+}
+enum RentalStatus <<enumeration>> {
+  ACTIVE
+  RETURNED
+}
+enum ReturnCondition <<enumeration>> {
+  GOOD
+  NEEDS_MAINTENANCE
+}
+enum PaymentMethod <<enumeration>> {
+  CASH
+  BANK_TRANSFER
+  CARD_TERMINAL
+}
+enum RequestStatus <<enumeration>> {
+  NEW
+  CONTACTED
+  CLOSED
+}
+enum MaintenanceSource <<enumeration>> {
+  MANUAL
+  RETURN
+  INITIAL
+}
+class User {
+  - id : String {id}
+  - email : String {unique}
+  - name : String
+  - passwordHash : String
+  - role : Role
+  - createdAt : DateTime
+}
+class Customer {
+  - id : String {id}
+  - name : String
+  - phone : String
+  - email : String [0..1]
+  - company : String [0..1]
+  - city : String [0..1]
+  - notes : String [0..1]
+  - createdAt : DateTime
+  - updatedAt : DateTime
+}
+class Equipment {
+  - id : String {id}
+  - name : String
+  - nameAr : String [0..1]
+  - type : String
+  - status : EquipmentStatus = AVAILABLE
+  - dailyRate : Int  <<halalas>>
+  - description : String [0..1]
+  - createdAt : DateTime
+  - updatedAt : DateTime
+}
+class Rental {
+  - id : String {id}
+  - startAt : DateTime
+  - dueAt : DateTime
+  - agreedCharge : Int <<halalas, >= 0>>
+  - status : RentalStatus = ACTIVE
+  - returnedAt : DateTime [0..1]
+  - returnCondition : ReturnCondition [0..1]
+  - notes : String [0..1]
+  - createdAt : DateTime
+  - updatedAt : DateTime
+  + isOverdue(now : DateTime) : Boolean <<derived>>
+}
+class Payment {
+  - id : String {id}
+  - amount : Int <<halalas, > 0>>
+  - method : PaymentMethod
+  - balanceAfter : Int <<halalas>>
+  - reference : String [0..1]
+  - paidAt : DateTime
+}
+class MaintenanceLog {
+  - id : String {id}
+  - reason : String [0..1]
+  - source : MaintenanceSource
+  - rentalId : String [0..1] <<stored reference>>
+  - startedAt : DateTime
+  - completedAt : DateTime [0..1]
+}
+class RentalRequest {
+  - id : String {id}
+  - customerName : String
+  - customerPhone : String
+  - desiredStart : DateTime
+  - desiredEnd : DateTime
+  - message : String [0..1]
+  - status : RequestStatus = NEW
+  - createdAt : DateTime
+}
+class Counter {
+  - name : String {id}
+  - value : Int
+}
+Customer "1 customer" -- "0..* rentals" Rental
+Equipment "1 equipment" -- "0..* rentals" Rental
+Rental "1 rental" -- "0..* payments" Payment
+Equipment "1 equipment" -- "0..* maintenanceLogs" MaintenanceLog
+Equipment "1 equipment" -- "0..* requests" RentalRequest
+User "1 createdBy" -- "0..* rentalsCreated" Rental
+User "0..1 returnedBy" -- "0..* rentalsReturned" Rental
+User "1 recordedBy" -- "0..* payments" Payment
+User "0..1 startedBy" -- "0..* maintenanceOpen" MaintenanceLog
+User "0..1 completedBy" -- "0..* maintenanceDone" MaintenanceLog
+note bottom of Rental : {at most one ACTIVE Rental per Equipment}\npartial unique index Rental_one_active_per_equipment
+note "Enum-typed columns are stored as String with SQLite CHECK\nconstraints; Counter (RNT, PAY, REQ, TX_LOCK) has no associations." as N2
+@enduml

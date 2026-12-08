@@ -1,0 +1,32 @@
+@startuml 10_component
+!include style.iuml
+title EquRental - UML Component Diagram: Layered Architecture
+actor "Staff (Owner / Clerk)" as Staff
+actor "Customer" as Cust
+node "Web browser" as Browser
+package "EquRental (Next.js 15.5 App Router, React 19, TypeScript)" {
+  component "Presentation\nsrc/app (pages, layouts)\nsrc/components" as UI
+  component "Server Actions\nsrc/actions" as Actions
+  component "Auth & Session\nmiddleware.ts, lib/auth (HS256 cookie, bcryptjs)" as Auth
+  component "Services\nsrc/services" as Services
+  component "Repositories\nsrc/repositories" as Repos
+  component "Transaction coordinator\nsrc/data/transaction.ts" as Tx
+  component "Prisma Client 6.19\nsrc/data/prisma.ts" as Prisma
+}
+database "SQLite\n(dev.db)" as DB
+interface "HTTP(S)" as HTTP
+Staff --> Browser
+Cust --> Browser
+Browser --> HTTP
+HTTP - UI
+UI --> Actions : form submit
+Actions --> Auth : authorizeStaff() / authorizeOwner()
+Actions --> Services
+UI --> Services : server components (read)
+Services --> Repos
+Services --> Tx
+Repos --> Prisma
+Tx --> Prisma
+Prisma --> DB : SQL
+note bottom of DB : No external payment, SMS or e-mail provider\nin the local demonstration release.
+@enduml

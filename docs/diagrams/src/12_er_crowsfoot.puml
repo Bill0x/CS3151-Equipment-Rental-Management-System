@@ -1,0 +1,108 @@
+@startuml 12_er_crowsfoot
+!include style.iuml
+hide circle
+skinparam linetype ortho
+title EquRental - Entity-Relationship Diagram (crow's foot), prisma/schema.prisma
+entity "User" as User {
+  * id : TEXT <<PK>>
+  --
+  * email : TEXT <<UQ>>
+  * name : TEXT
+  * passwordHash : TEXT
+  * role : TEXT (OWNER|CLERK)
+  * createdAt : DATETIME
+}
+entity "Customer" as Customer {
+  * id : TEXT <<PK>>
+  --
+  * name : TEXT
+  * phone : TEXT
+  email : TEXT
+  company : TEXT
+  city : TEXT
+  notes : TEXT
+  * createdAt : DATETIME
+  * updatedAt : DATETIME
+}
+entity "Equipment" as Equipment {
+  * id : TEXT <<PK>>
+  --
+  * name : TEXT
+  nameAr : TEXT
+  * type : TEXT
+  * status : TEXT (AVAILABLE|RENTED|MAINTENANCE)
+  * dailyRate : INTEGER (halalas)
+  description : TEXT
+  * createdAt : DATETIME
+  * updatedAt : DATETIME
+}
+entity "Rental" as Rental {
+  * id : TEXT <<PK>>
+  --
+  * customerId : TEXT <<FK>>
+  * equipmentId : TEXT <<FK>>
+  * startAt : DATETIME
+  * dueAt : DATETIME
+  * agreedCharge : INTEGER (>= 0)
+  * status : TEXT (ACTIVE|RETURNED)
+  returnedAt : DATETIME
+  returnCondition : TEXT
+  notes : TEXT
+  * createdById : TEXT <<FK>>
+  returnedById : TEXT <<FK>>
+  * createdAt : DATETIME
+  * updatedAt : DATETIME
+}
+entity "Payment" as Payment {
+  * id : TEXT <<PK>>
+  --
+  * rentalId : TEXT <<FK>>
+  * amount : INTEGER (> 0)
+  * method : TEXT
+  * balanceAfter : INTEGER
+  reference : TEXT
+  * paidAt : DATETIME
+  * recordedById : TEXT <<FK>>
+}
+entity "MaintenanceLog" as Maint {
+  * id : TEXT <<PK>>
+  --
+  * equipmentId : TEXT <<FK>>
+  reason : TEXT
+  * source : TEXT (MANUAL|RETURN|INITIAL)
+  rentalId : TEXT (no FK)
+  * startedAt : DATETIME
+  completedAt : DATETIME
+  startedById : TEXT <<FK>>
+  completedById : TEXT <<FK>>
+}
+entity "RentalRequest" as Req {
+  * id : TEXT <<PK>>
+  --
+  * equipmentId : TEXT <<FK>>
+  * customerName : TEXT
+  * customerPhone : TEXT
+  * desiredStart : DATETIME
+  * desiredEnd : DATETIME
+  message : TEXT
+  * status : TEXT (NEW|CONTACTED|CLOSED)
+  * createdAt : DATETIME
+}
+entity "Counter" as Counter {
+  * name : TEXT <<PK>>
+  --
+  * value : INTEGER
+}
+Customer ||--o{ Rental : "rents"
+Equipment ||--o{ Rental : "is rented in"
+Rental ||--o{ Payment : "is paid by"
+Equipment ||--o{ Maint : "has"
+Equipment ||--o{ Req : "is requested in"
+User ||--o{ Rental : "creates"
+User |o--o{ Rental : "returns"
+User ||--o{ Payment : "records"
+User |o--o{ Maint : "starts"
+User |o--o{ Maint : "completes"
+note bottom of Rental : UNIQUE (equipmentId) WHERE status = 'ACTIVE'\n(Rental_one_active_per_equipment)
+note "* = NOT NULL. Legend: || exactly one, |o zero or one,\no{ zero or many. Counter is independent." as N1
+@enduml

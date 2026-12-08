@@ -1,0 +1,16 @@
+@startuml 11_deployment
+!include style.iuml
+title EquRental - UML Deployment Diagram: Local Demonstration Release
+node "Client device" <<device>> {
+  node "Web browser" <<executionEnvironment>> as B
+}
+node "Application host (local PC)" <<device>> {
+  node "Node.js 20+" <<executionEnvironment>> {
+    artifact "EquRental Next.js app\n(npm run dev / next start)" as App
+  }
+  artifact "dev.db (SQLite file)" as DB
+}
+B -- App : HTTP :3000
+App -- DB : Prisma (file I/O)
+note right of App : Deployment beyond the local prototype\n(hosting provider, backups) is future work (SRS 10.2).
+@enduml

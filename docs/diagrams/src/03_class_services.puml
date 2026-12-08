@@ -1,0 +1,120 @@
+@startuml 03_class_services
+!include style.iuml
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 90
+hide circle
+hide empty members
+title EquRental - UML Class Diagram: Service and Repository Layer (src/services, src/repositories)
+package "src/services" {
+  class RentalService {
+    + search(query : String [0..1], scope : RentalScope, now : Date) : Rental[]
+    + listOverdue(now : Date) : Rental[]
+    + getDetails(id : String, now : Date) : Rental
+    + create(actor : Actor, input : CreateRentalInput) : Rental
+    + returnEquipment(actor : Actor, input : ReturnRentalInput, now : Date) : Rental
+  }
+  class PaymentService {
+    + list() : Payment[]
+    + getReceipt(id : String) : Payment
+    + record(actor : Actor, input : RecordPaymentInput) : Payment
+  }
+  class EquipmentService {
+    + search(filters : EquipmentSearch) : Equipment[]
+    + searchAvailable(query : String [0..1]) : Equipment[]
+    + get(id : String) : Equipment
+    + create(actor : Actor, input : EquipmentInput) : Equipment
+    + update(id : String, input : EquipmentInput) : Equipment
+  }
+  class MaintenanceService {
+    + list() : MaintenanceLog[]
+    + start(actor : Actor, equipmentId : String, reason : String [0..1]) : MaintenanceLog
+    + complete(actor : Actor, equipmentId : String) : MaintenanceLog
+  }
+  class CustomerService {
+    + search(query : String [0..1]) : Customer[]
+    + get(id : String) : Customer
+    + create(input : CustomerInput) : Customer
+    + update(id : String, input : CustomerInput) : Customer
+  }
+  class RequestService {
+    + list() : RentalRequest[]
+    + submit(input : SubmitRequestInput) : RentalRequest
+    + setStatus(id : String, status : String) : RentalRequest
+  }
+  class AuthService {
+    + login(email : String, password : String) : AuthenticatedUser
+  }
+  class DashboardService {
+    + getSummary(now : Date) : Summary
+  }
+  class ReportService {
+    + getReport(now : Date) : Report
+  }
+}
+package "src/repositories" {
+  class RentalRepository {
+    + findById(id : String, db : Db) : Rental [0..1]
+    + findActiveByEquipmentId(equipmentId : String, db : Db) : Rental [0..1]
+    + listOverdue(now : Date, db : Db) : Rental[]
+    + create(data : RentalCreateInput, db : Db) : Rental
+  }
+  class EquipmentRepository
+  class PaymentRepository
+  class CustomerRepository
+  class MaintenanceRepository
+  class RequestRepository
+  class UserRepository
+  class CounterRepository
+}
+class "<<utility>>\nTransaction" as Tx {
+  + withTransaction<T>(fn : (tx : Db) => Promise<T>) : Promise<T>
+}
+class Actor <<datatype>> {
+  + id : String
+  + email : String
+  + name : String
+  + role : Role
+}
+class AppError <<exception>> {
+  + code : ErrorCode {readOnly}
+  + field : String [0..1] {readOnly}
+}
+CustomerService -[hidden]down- RentalService
+EquipmentService -[hidden]down- PaymentService
+RequestService -[hidden]down- MaintenanceService
+RentalService -[hidden]down- AuthService
+PaymentService -[hidden]down- DashboardService
+MaintenanceService -[hidden]down- ReportService
+RentalService --> "1" RentalRepository
+RentalService --> "1" EquipmentRepository
+RentalService --> "1" CustomerRepository
+RentalService --> "1" MaintenanceRepository
+RentalService --> "1" CounterRepository
+PaymentService --> "1" PaymentRepository
+PaymentService --> "1" RentalRepository
+PaymentService --> "1" CounterRepository
+EquipmentService --> "1" EquipmentRepository
+EquipmentService --> "1" MaintenanceRepository
+MaintenanceService --> "1" EquipmentRepository
+MaintenanceService --> "1" MaintenanceRepository
+MaintenanceService --> "1" RentalRepository
+CustomerService --> "1" CustomerRepository
+RequestService --> "1" RequestRepository
+RequestService --> "1" EquipmentRepository
+RequestService --> "1" CounterRepository
+AuthService --> "1" UserRepository
+DashboardService ..> RentalRepository
+DashboardService ..> EquipmentRepository
+ReportService ..> RentalRepository
+ReportService ..> PaymentRepository
+RentalService ..> Tx : <<use>>
+PaymentService ..> Tx : <<use>>
+MaintenanceService ..> Tx : <<use>>
+EquipmentService ..> Tx : <<use>>
+RequestService ..> Tx : <<use>>
+RentalService ..> AppError : <<throw>>
+RentalService ..> Actor : <<use>>
+@enduml

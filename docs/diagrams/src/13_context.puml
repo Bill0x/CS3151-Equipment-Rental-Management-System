@@ -1,0 +1,13 @@
+@startuml 13_context
+!include style.iuml
+left to right direction
+title EquRental - System Context
+actor "Rental Clerk" as Clerk
+actor "Business Owner" as Owner
+actor "Customer" as Cust
+rectangle "<<system>>\nEquRental\nweb application" as Sys
+Clerk --> Sys : rentals, returns,\nrecords, payments
+Owner --> Sys : clerk tasks, maintenance,\nreports
+Cust --> Sys : catalog, inquiry
+note right of Sys : Implemented context: no live payment\ngateway or notification service.
+@enduml

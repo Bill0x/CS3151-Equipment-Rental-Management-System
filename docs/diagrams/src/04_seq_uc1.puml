@@ -1,0 +1,58 @@
+@startuml 04_seq_uc1
+!include style.iuml
+autoactivate off
+title EquRental - UML Sequence Diagram: UC-1 Rent Equipment
+actor "Rental Clerk" as Clerk
+boundary "rentals/new page" as UI
+control "createRentalAction\n(server action)" as Act
+control ":RentalService" as Svc
+participant "withTransaction" as Tx
+participant ":Repositories" as Repo
+database "SQLite" as DB
+Clerk -> UI : submit(customerId, equipmentId, startAt, dueAt, agreedCharge)
+activate UI
+UI -> Act : createRentalAction(formData)
+activate Act
+Act -> Act : authorizeStaff() : Actor
+Act -> Svc : create(actor, input)
+activate Svc
+Svc -> Svc : validate ids, dates (dueAt > startAt), charge >= 0
+alt invalid input
+  Svc --> Act : throw AppError(INVALID_DATES | INVALID_CHARGE | ...)
+  Act --> UI : fail(error)
+  UI --> Clerk : show field error
+else valid input
+  Svc -> Tx : withTransaction(fn)
+  activate Tx
+  Tx -> DB : upsert Counter TX_LOCK
+  Tx -> Repo : customer.findById / equipment.findById
+  activate Repo
+  Repo -> DB : SELECT
+  Repo --> Tx : customer, equipment
+  Tx -> Repo : rental.findActiveByEquipmentId(equipmentId)
+  Repo --> Tx : active rental [0..1]
+  alt equipment.status != AVAILABLE or active rental exists
+    Tx --> Svc : throw AppError(EQUIPMENT_UNAVAILABLE)\n(transaction rolled back)
+    Svc --> Act : AppError
+    Act --> UI : fail(error)
+    UI --> Clerk : "Equipment not available"
+  else available
+    Tx -> Repo : counter.nextValue("RNT")
+    Tx -> Repo : rental.create(ACTIVE)
+    Repo -> DB : INSERT Rental
+    Tx -> Repo : equipment.updateStatus(AVAILABLE -> RENTED)
+    Repo -> DB : UPDATE Equipment
+    deactivate Repo
+    Tx -> DB : COMMIT
+    Tx --> Svc : rental
+    deactivate Tx
+    Svc --> Act : rental
+    deactivate Svc
+    Act ->> Act : revalidatePath(views)
+    Act --> UI : redirect /rentals/{id}?created=1
+    UI --> Clerk : rental ID and due date
+  end
+end
+deactivate Act
+deactivate UI
+@enduml
