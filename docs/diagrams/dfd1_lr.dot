@@ -1,0 +1,23 @@
+digraph DFD1 {
+  rankdir=LR; dpi=200; fontname="DejaVu Sans"; nodesep=0.3; ranksep=0.6; newrank=true;
+  node [fontname="DejaVu Sans", fontsize=10]; edge [fontname="DejaVu Sans", fontsize=8, color="#153653"];
+  node [shape=box, style=filled, fillcolor="#E3EEF3", color="#176B85"];
+  clerk [label="Rental clerk"]; owner [label="Business owner"]; cust [label="Customer"];
+  node [shape=circle, style=filled, fillcolor="#F4F8FB", color="#176B85", width=1.15, fixedsize=true];
+  p1 [label="1.0\nManage\nrecords"]; p2 [label="2.0\nRent\nequipment"]; p3 [label="3.0\nReturn\nequipment"];
+  p4 [label="4.0\nRecord\npayment"]; p5 [label="5.0\nManage\nmaintenance"]; p6 [label="6.0\nCatalog and\ninquiries"];
+  p7 [label="7.0\nOverdue and\nreports"];
+  node [shape=record, style=filled, fillcolor="#FFFFFF", color="#153653", width=1.6, fixedsize=false];
+  dE [label="D1 | Equipment"]; dC [label="D2 | Customer"]; dR [label="D3 | Rental"];
+  dP [label="D4 | Payment"]; dM [label="D5 | MaintenanceLog"]; dQ [label="D6 | RentalRequest"];
+  clerk -> p1 [label="customer / equipment data"]; p1 -> dC; p1 -> dE;
+  clerk -> p2 [label="customer ID, equipment ID,\ndates, agreed charge"]; dE -> p2 [label="status"]; dC -> p2;
+  p2 -> dR [label="new ACTIVE rental"]; p2 -> dE [label="RENTED"]; p2 -> clerk [label="rental ID, due time"];
+  clerk -> p3 [label="return time, condition"]; dR -> p3; p3 -> dR [label="RETURNED"];
+  p3 -> dE [label="AVAILABLE / MAINTENANCE"]; p3 -> dM [label="log (needs maintenance)"];
+  clerk -> p4 [label="amount, method"]; dR -> p4 [label="agreed charge"]; dP -> p4 [label="paid so far"];
+  p4 -> dP [label="payment + balanceAfter"]; p4 -> clerk [label="receipt"];
+  owner -> p5 [label="start / complete"]; p5 -> dM; p5 -> dE [label="status"];
+  cust -> p6 [label="search, inquiry"]; dE -> p6 [label="items + daily rates"]; p6 -> dQ [label="NEW request"]; p6 -> cust [label="catalog"];
+  dR -> p7; dP -> p7; dE -> p7; p7 -> owner [label="reports, overdue list"]; p7 -> clerk [label="overdue list"];
+}

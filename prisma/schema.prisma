@@ -1,0 +1,149 @@
+// EquRental data model.
+// Money is stored as integer halalas (1 SAR = 100 halalas) to avoid floating point errors.
+// Enum-like columns are strings because SQLite has no native enums; allowed values are
+// enforced with CHECK constraints in the initial migration and validated in the service layer.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String // OWNER | CLERK
+  createdAt    DateTime @default(now())
+
+  rentalsCreated  Rental[]         @relation("RentalCreatedBy")
+  rentalsReturned Rental[]         @relation("RentalReturnedBy")
+  payments        Payment[]
+  maintenanceOpen MaintenanceLog[] @relation("MaintenanceStartedBy")
+  maintenanceDone MaintenanceLog[] @relation("MaintenanceCompletedBy")
+}
+
+model Customer {
+  id        String   @id // e.g. CUS-0001
+  name      String
+  phone     String
+  email     String?
+  company   String?
+  city      String?
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  rentals Rental[]
+
+  @@index([name])
+  @@index([phone])
+}
+
+model Equipment {
+  id          String   @id // business ID entered by staff, e.g. GEN-001
+  name        String
+  nameAr      String?
+  type        String // GENERATOR | EXCAVATOR | ...
+  status      String   @default("AVAILABLE") // AVAILABLE | RENTED | MAINTENANCE
+  dailyRate   Int      @default(0) // halalas, used only as a suggestion for agreed charge
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  rentals         Rental[]
+  maintenanceLogs MaintenanceLog[]
+  requests        RentalRequest[]
+
+  @@index([status])
+  @@index([type])
+}
+
+model Rental {
+  id              String    @id // e.g. RNT-00001
+  customerId      String
+  equipmentId     String
+  startAt         DateTime
+  dueAt           DateTime
+  agreedCharge    Int // halalas, >= 0
+  status          String    @default("ACTIVE") // ACTIVE | RETURNED
+  returnedAt      DateTime?
+  returnCondition String? // GOOD | NEEDS_MAINTENANCE
+  notes           String?
+  createdById     String
+  returnedById    String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  equipment  Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  createdBy  User      @relation("RentalCreatedBy", fields: [createdById], references: [id])
+  returnedBy User?     @relation("RentalReturnedBy", fields: [returnedById], references: [id])
+  payments   Payment[]
+
+  // A partial unique index "Rental_one_active_per_equipment" (equipmentId WHERE status = 'ACTIVE')
+  // is added by hand in the migration SQL because Prisma cannot express partial indexes.
+  @@index([equipmentId])
+  @@index([customerId])
+  @@index([status, dueAt])
+}
+
+model Payment {
+  id           String   @id // e.g. PAY-00001
+  rentalId     String
+  amount       Int // halalas, > 0
+  method       String // CASH | BANK_TRANSFER | CARD_TERMINAL
+  balanceAfter Int // halalas, remaining balance right after this payment (for receipts)
+  reference    String?
+  paidAt       DateTime @default(now())
+  recordedById String
+
+  rental     Rental @relation(fields: [rentalId], references: [id], onDelete: Restrict)
+  recordedBy User   @relation(fields: [recordedById], references: [id])
+
+  @@index([rentalId])
+}
+
+model MaintenanceLog {
+  id            String    @id @default(cuid())
+  equipmentId   String
+  reason        String?
+  source        String // MANUAL | RETURN | INITIAL
+  rentalId      String?
+  startedAt     DateTime  @default(now())
+  completedAt   DateTime?
+  startedById   String?
+  completedById String?
+
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  startedBy   User?     @relation("MaintenanceStartedBy", fields: [startedById], references: [id])
+  completedBy User?     @relation("MaintenanceCompletedBy", fields: [completedById], references: [id])
+
+  @@index([equipmentId])
+}
+
+model RentalRequest {
+  id            String   @id // e.g. REQ-0001
+  equipmentId   String
+  customerName  String
+  customerPhone String
+  desiredStart  DateTime
+  desiredEnd    DateTime
+  message       String?
+  status        String   @default("NEW") // NEW | CONTACTED | CLOSED
+  createdAt     DateTime @default(now())
+
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+}
+
+// Sequence counters used to generate human-readable unique IDs inside transactions.
+model Counter {
+  name  String @id
+  value Int    @default(0)
+}
