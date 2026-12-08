@@ -1,0 +1,52 @@
+export const ERROR_CODES = [
+  "INVALID_CREDENTIALS",
+  "UNAUTHENTICATED",
+  "FORBIDDEN",
+  "VALIDATION",
+  "CUSTOMER_REQUIRED",
+  "CUSTOMER_NOT_FOUND",
+  "CUSTOMER_ID_INVALID",
+  "CUSTOMER_ID_TAKEN",
+  "CUSTOMER_NAME_REQUIRED",
+  "CUSTOMER_PHONE_REQUIRED",
+  "EQUIPMENT_REQUIRED",
+  "EQUIPMENT_NOT_FOUND",
+  "EQUIPMENT_ID_INVALID",
+  "EQUIPMENT_ID_TAKEN",
+  "EQUIPMENT_NAME_REQUIRED",
+  "EQUIPMENT_TYPE_INVALID",
+  "EQUIPMENT_STATUS_INVALID",
+  "EQUIPMENT_UNAVAILABLE",
+  "INVALID_DATES",
+  "INVALID_CHARGE",
+  "RENTAL_NOT_FOUND",
+  "RENTAL_NOT_ACTIVE",
+  "DUPLICATE_RETURN",
+  "INVALID_CONDITION",
+  "INVALID_RETURN_DATE",
+  "INVALID_PAYMENT_AMOUNT",
+  "PAYMENT_EXCEEDS_BALANCE",
+  "INVALID_PAYMENT_METHOD",
+  "PAYMENT_NOT_FOUND",
+  "ACTIVE_RENTAL_BLOCKS_STATUS",
+  "NOT_AVAILABLE_FOR_MAINTENANCE",
+  "NOT_UNDER_MAINTENANCE",
+  "REQUEST_INVALID",
+  "REQUEST_NOT_FOUND",
+  "CONFLICT",
+  "UNEXPECTED",
+] as const;
+
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export class AppError extends Error {
+  readonly code: ErrorCode;
+  readonly field?: string;
+
+  constructor(code: ErrorCode, field?: string) {
+    super(code);
+    this.name = "AppError";
+    this.code = code;
+    this.field = field;
+  }
+}
