@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+
+<svg width="2267pt" height="3243pt"
+ viewBox="0.00 0.00 816.00 1167.62" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(2.78 2.78) rotate(0) translate(4 1163.62)">
+<title>DFD1</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-1163.62 812,-1163.62 812,4 -4,4"/>
+<text text-anchor="middle" x="404" y="-1142.82" font-family="DejaVu Sans" font-size="16.00">EquRental &#45; DFD Level 1 (Yourdon/DeMarco), balanced with Level 0</text>
+
+<g id="node1" class="node">
+<title>clerk</title>
+<polygon fill="none" stroke="#374151" points="94,-594.62 11,-594.62 11,-558.62 94,-558.62 94,-594.62"/>
+<text text-anchor="middle" x="52.5" y="-573.82" font-family="DejaVu Sans" font-size="11.00">Rental Clerk</text>
+</g>
+
+<g id="node4" class="node">
+<title>p1</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-682.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-691.82" font-family="DejaVu Sans" font-size="11.00">1.0</text>
+<text text-anchor="middle" x="394.5" y="-679.82" font-family="DejaVu Sans" font-size="11.00">Maintain</text>
+<text text-anchor="middle" x="394.5" y="-667.82" font-family="DejaVu Sans" font-size="11.00">records</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>clerk&#45;&gt;p1</title>
+<path fill="none" stroke="#374151" d="M94.17,-589.3C154.99,-608.26 269.77,-644.05 338.17,-665.37"/>
+<polygon fill="#374151" stroke="#374151" points="337.32,-668.77 347.91,-668.41 339.4,-662.09 337.32,-668.77"/>
+<text text-anchor="middle" x="225.5" y="-650.42" font-family="DejaVu Sans" font-size="9.00">customer / equipment data</text>
+</g>
+
+<g id="node5" class="node">
+<title>p2</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-553.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-562.82" font-family="DejaVu Sans" font-size="11.00">2.0</text>
+<text text-anchor="middle" x="394.5" y="-550.82" font-family="DejaVu Sans" font-size="11.00">Rent</text>
+<text text-anchor="middle" x="394.5" y="-538.82" font-family="DejaVu Sans" font-size="11.00">equipment</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>clerk&#45;&gt;p2</title>
+<path fill="none" stroke="#374151" d="M94.26,-576.89C141.11,-576.86 220.26,-575.75 288,-569.62 303.82,-568.19 320.87,-565.93 336.56,-563.54"/>
+<polygon fill="#374151" stroke="#374151" points="337.3,-566.97 346.64,-561.97 336.22,-560.05 337.3,-566.97"/>
+<text text-anchor="middle" x="225.5" y="-588.42" font-family="DejaVu Sans" font-size="9.00">rental details,</text>
+<text text-anchor="middle" x="225.5" y="-578.42" font-family="DejaVu Sans" font-size="9.00">availability query</text>
+</g>
+
+<g id="node6" class="node">
+<title>p3</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-424.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-433.82" font-family="DejaVu Sans" font-size="11.00">3.0</text>
+<text text-anchor="middle" x="394.5" y="-421.82" font-family="DejaVu Sans" font-size="11.00">Return</text>
+<text text-anchor="middle" x="394.5" y="-409.82" font-family="DejaVu Sans" font-size="11.00">equipment</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>clerk&#45;&gt;p3</title>
+<path fill="none" stroke="#374151" d="M66.29,-558.42C89.43,-526.05 138.16,-460.66 163,-447.62 216.69,-419.45 287.1,-416.48 335.9,-418.81"/>
+<polygon fill="#374151" stroke="#374151" points="335.79,-422.31 345.97,-419.37 336.19,-415.32 335.79,-422.31"/>
+<text text-anchor="middle" x="225.5" y="-450.42" font-family="DejaVu Sans" font-size="9.00">return details</text>
+</g>
+
+<g id="node7" class="node">
+<title>p4</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-940.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-949.82" font-family="DejaVu Sans" font-size="11.00">4.0</text>
+<text text-anchor="middle" x="394.5" y="-937.82" font-family="DejaVu Sans" font-size="11.00">Record</text>
+<text text-anchor="middle" x="394.5" y="-925.82" font-family="DejaVu Sans" font-size="11.00">payment</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>clerk&#45;&gt;p4</title>
+<path fill="none" stroke="#374151" d="M53.85,-594.74C55.93,-649.32 70,-813.37 163,-894.62 210.44,-936.07 284.47,-944.26 335.79,-944.23"/>
+<polygon fill="#374151" stroke="#374151" points="336.09,-947.72 346.05,-944.11 336.01,-940.72 336.09,-947.72"/>
+<text text-anchor="middle" x="225.5" y="-943.42" font-family="DejaVu Sans" font-size="9.00">payment details</text>
+</g>
+
+<g id="node9" class="node">
+<title>p6</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-136.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-145.82" font-family="DejaVu Sans" font-size="11.00">6.0</text>
+<text text-anchor="middle" x="394.5" y="-133.82" font-family="DejaVu Sans" font-size="11.00">Handle catalog</text>
+<text text-anchor="middle" x="394.5" y="-121.82" font-family="DejaVu Sans" font-size="11.00">and requests</text>
+</g>
+
+<g id="edge30" class="edge">
+<title>clerk&#45;&gt;p6</title>
+<path fill="none" stroke="#374151" d="M69.8,-558.56C81.15,-545.11 95.84,-525.82 105,-506.62 148.89,-414.57 103.1,-367.16 163,-284.62 207.66,-223.08 286.46,-180.68 339.32,-157.51"/>
+<polygon fill="#374151" stroke="#374151" points="340.74,-160.71 348.55,-153.55 337.98,-154.28 340.74,-160.71"/>
+<text text-anchor="middle" x="225.5" y="-287.42" font-family="DejaVu Sans" font-size="9.00">request status update</text>
+</g>
+
+<g id="node2" class="node">
+<title>owner</title>
+<polygon fill="none" stroke="#374151" points="105,-490.62 0,-490.62 0,-454.62 105,-454.62 105,-490.62"/>
+<text text-anchor="middle" x="52.5" y="-469.82" font-family="DejaVu Sans" font-size="11.00">Business Owner</text>
+</g>
+
+<g id="node8" class="node">
+<title>p5</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-295.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-304.82" font-family="DejaVu Sans" font-size="11.00">5.0</text>
+<text text-anchor="middle" x="394.5" y="-292.82" font-family="DejaVu Sans" font-size="11.00">Track</text>
+<text text-anchor="middle" x="394.5" y="-280.82" font-family="DejaVu Sans" font-size="11.00">maintenance</text>
+</g>
+
+<g id="edge21" class="edge">
+<title>owner&#45;&gt;p5</title>
+<path fill="none" stroke="#374151" d="M77.8,-454.45C99.4,-438.83 132.23,-416.41 163,-400.62 215.95,-373.45 233.93,-377.48 288,-352.62 306.36,-344.18 325.97,-333.94 343.24,-324.49"/>
+<polygon fill="#374151" stroke="#374151" points="344.97,-327.53 352.03,-319.63 341.59,-321.4 344.97,-327.53"/>
+<text text-anchor="middle" x="225.5" y="-403.42" font-family="DejaVu Sans" font-size="9.00">maintenance command</text>
+</g>
+
+<g id="node3" class="node">
+<title>cust</title>
+<polygon fill="none" stroke="#374151" points="87.5,-155.62 17.5,-155.62 17.5,-119.62 87.5,-119.62 87.5,-155.62"/>
+<text text-anchor="middle" x="52.5" y="-134.82" font-family="DejaVu Sans" font-size="11.00">Customer</text>
+</g>
+
+<g id="edge26" class="edge">
+<title>cust&#45;&gt;p6</title>
+<path fill="none" stroke="#374151" d="M87.66,-137.52C145.76,-137.35 264.44,-137 335.67,-136.79"/>
+<polygon fill="#374151" stroke="#374151" points="335.84,-140.29 345.83,-136.76 335.82,-133.29 335.84,-140.29"/>
+<text text-anchor="middle" x="225.5" y="-149.42" font-family="DejaVu Sans" font-size="9.00">catalog query,</text>
+<text text-anchor="middle" x="225.5" y="-139.42" font-family="DejaVu Sans" font-size="9.00">rental inquiry</text>
+</g>
+
+<g id="node11" class="node">
+<title>dE</title>
+<polyline fill="none" stroke="#374151" points="718.5,-400.62 718.5,-424.62 "/>
+<text text-anchor="start" x="696.5" y="-409.82" font-family="DejaVu Sans" font-size="11.00">D1</text>
+<text text-anchor="start" x="725.5" y="-409.82" font-family="DejaVu Sans" font-size="11.00">Equipment</text>
+<polyline fill="none" stroke="#374151" points="687,-397.62 792,-397.62 "/>
+<polyline fill="none" stroke="#374151" points="792,-427.62 687,-427.62 "/>
+</g>
+
+<g id="edge3" class="edge">
+<title>p1&#45;&gt;dE</title>
+<path fill="none" stroke="#374151" d="M424.52,-644.32C430.71,-635.92 437.15,-627.03 443,-618.62 469.97,-579.87 463.47,-558.28 501,-529.62 542.56,-497.89 565.74,-515.99 613,-493.62 648.43,-476.85 685.78,-451.64 710.43,-433.81"/>
+<polygon fill="#374151" stroke="#374151" points="712.59,-436.56 718.59,-427.83 708.46,-430.91 712.59,-436.56"/>
+<text text-anchor="middle" x="557" y="-532.42" font-family="DejaVu Sans" font-size="9.00">equipment record</text>
+</g>
+
+<g id="node12" class="node">
+<title>dC</title>
+<polyline fill="none" stroke="#374151" points="720.5,-940.62 720.5,-964.62 "/>
+<text text-anchor="start" x="698.5" y="-949.82" font-family="DejaVu Sans" font-size="11.00">D2</text>
+<text text-anchor="start" x="727.5" y="-949.82" font-family="DejaVu Sans" font-size="11.00">Customer</text>
+<polyline fill="none" stroke="#374151" points="689.5,-937.62 789.5,-937.62 "/>
+<polyline fill="none" stroke="#374151" points="789.5,-967.62 689.5,-967.62 "/>
+</g>
+
+<g id="edge2" class="edge">
+<title>p1&#45;&gt;dC</title>
+<path fill="none" stroke="#374151" d="M425.64,-719.87C431.9,-728.65 438.09,-738.2 443,-747.62 479.73,-818.03 440.02,-865.75 501,-916.62 527.3,-938.56 617.62,-947.17 678.98,-950.52"/>
+<polygon fill="#374151" stroke="#374151" points="679.15,-954.03 689.32,-951.05 679.51,-947.04 679.15,-954.03"/>
+<text text-anchor="middle" x="557" y="-947.42" font-family="DejaVu Sans" font-size="9.00">customer record</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>p2&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M346.41,-545.53C299.62,-538.81 225.95,-531.81 163,-541.62 143.19,-544.71 122.07,-550.76 103.72,-556.98"/>
+<polygon fill="#374151" stroke="#374151" points="102.4,-553.73 94.11,-560.33 104.71,-560.34 102.4,-553.73"/>
+<text text-anchor="middle" x="225.5" y="-554.42" font-family="DejaVu Sans" font-size="9.00">available equipment,</text>
+<text text-anchor="middle" x="225.5" y="-544.42" font-family="DejaVu Sans" font-size="9.00">rental confirmation</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>p2&#45;&gt;dE</title>
+<path fill="none" stroke="#374151" d="M433.38,-523.99C452.76,-509.93 477.22,-493.8 501,-482.62 517.14,-475.03 612.19,-447.86 677.04,-429.69"/>
+<polygon fill="#374151" stroke="#374151" points="678.09,-433.03 686.77,-426.96 676.2,-426.29 678.09,-433.03"/>
+<text text-anchor="middle" x="557" y="-485.42" font-family="DejaVu Sans" font-size="9.00">RENTED status</text>
+</g>
+
+<g id="node13" class="node">
+<title>dR</title>
+<polyline fill="none" stroke="#374151" points="729.5,-729.62 729.5,-753.62 "/>
+<text text-anchor="start" x="707.5" y="-738.82" font-family="DejaVu Sans" font-size="11.00">D3</text>
+<text text-anchor="start" x="736.5" y="-738.82" font-family="DejaVu Sans" font-size="11.00">Rental</text>
+<polyline fill="none" stroke="#374151" points="698.5,-726.62 780.5,-726.62 "/>
+<polyline fill="none" stroke="#374151" points="780.5,-756.62 698.5,-756.62 "/>
+</g>
+
+<g id="edge7" class="edge">
+<title>p2&#45;&gt;dR</title>
+<path fill="none" stroke="#374151" d="M424.83,-591.82C431.07,-600.47 437.45,-609.73 443,-618.62 472.27,-665.5 454.47,-698.79 501,-728.62 557.1,-764.59 636.85,-760.38 688.14,-752.35"/>
+<polygon fill="#374151" stroke="#374151" points="689.03,-755.75 698.32,-750.65 687.88,-748.84 689.03,-755.75"/>
+<text text-anchor="middle" x="557" y="-760.42" font-family="DejaVu Sans" font-size="9.00">new ACTIVE rental</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>p3&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M348.75,-441.35C301.88,-459.21 226.43,-488.98 163,-518.62 140.01,-529.36 114.97,-542.52 94.64,-553.58"/>
+<polygon fill="#374151" stroke="#374151" points="92.74,-550.63 85.65,-558.5 96.1,-556.77 92.74,-550.63"/>
+<text text-anchor="middle" x="225.5" y="-521.42" font-family="DejaVu Sans" font-size="9.00">return confirmation</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>p3&#45;&gt;dE</title>
+<path fill="none" stroke="#374151" d="M439.32,-406.06C457.97,-399.11 480.19,-392.08 501,-388.62 560.35,-378.78 628.77,-387.81 676.88,-397.49"/>
+<polygon fill="#374151" stroke="#374151" points="676.32,-400.95 686.82,-399.55 677.75,-394.09 676.32,-400.95"/>
+<text text-anchor="middle" x="557" y="-391.42" font-family="DejaVu Sans" font-size="9.00">updated status</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>p3&#45;&gt;dR</title>
+<path fill="none" stroke="#374151" d="M425.9,-461.74C432.15,-470.52 438.26,-480.12 443,-489.62 482.75,-569.41 436.54,-620.05 501,-681.62 514.59,-694.61 622.68,-718.27 688.26,-731.67"/>
+<polygon fill="#374151" stroke="#374151" points="687.91,-735.17 698.4,-733.73 689.3,-728.31 687.91,-735.17"/>
+<text text-anchor="middle" x="557" y="-716.42" font-family="DejaVu Sans" font-size="9.00">RETURNED rental</text>
+</g>
+
+<g id="node15" class="node">
+<title>dM</title>
+<polyline fill="none" stroke="#374151" points="702.5,-165.62 702.5,-189.62 "/>
+<text text-anchor="start" x="680.5" y="-174.82" font-family="DejaVu Sans" font-size="11.00">D5</text>
+<text text-anchor="start" x="709.5" y="-174.82" font-family="DejaVu Sans" font-size="11.00">MaintenanceLog</text>
+<polyline fill="none" stroke="#374151" points="671,-162.62 808,-162.62 "/>
+<polyline fill="none" stroke="#374151" points="808,-192.62 671,-192.62 "/>
+</g>
+
+<g id="edge14" class="edge">
+<title>p3&#45;&gt;dM</title>
+<path fill="none" stroke="#374151" d="M426.04,-387.25C432.14,-378.79 438.15,-369.64 443,-360.62 478.81,-294 441.24,-246.99 501,-200.62 545.63,-166 610.1,-161.73 660.61,-165.31"/>
+<polygon fill="#374151" stroke="#374151" points="660.58,-168.82 670.84,-166.15 661.16,-161.84 660.58,-168.82"/>
+<text text-anchor="middle" x="557" y="-203.42" font-family="DejaVu Sans" font-size="9.00">maintenance entry</text>
+</g>
+
+<g id="edge20" class="edge">
+<title>p4&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M354.11,-913.77C334.76,-901.37 310.77,-887.1 288,-876.62 234.88,-852.19 206.02,-875.21 163,-835.62 93.94,-772.07 66.85,-657.9 57.64,-604.98"/>
+<polygon fill="#374151" stroke="#374151" points="61.07,-604.25 55.98,-594.95 54.16,-605.39 61.07,-604.25"/>
+<text text-anchor="middle" x="225.5" y="-879.42" font-family="DejaVu Sans" font-size="9.00">receipt</text>
+</g>
+
+<g id="node14" class="node">
+<title>dP</title>
+<polyline fill="none" stroke="#374151" points="723.5,-1081.62 723.5,-1105.62 "/>
+<text text-anchor="start" x="701.5" y="-1090.82" font-family="DejaVu Sans" font-size="11.00">D4</text>
+<text text-anchor="start" x="730.5" y="-1090.82" font-family="DejaVu Sans" font-size="11.00">Payment</text>
+<polyline fill="none" stroke="#374151" points="692,-1078.62 787,-1078.62 "/>
+<polyline fill="none" stroke="#374151" points="787,-1108.62 692,-1108.62 "/>
+</g>
+
+<g id="edge19" class="edge">
+<title>p4&#45;&gt;dP</title>
+<path fill="none" stroke="#374151" d="M421.31,-981.45C440.11,-1007.61 468,-1039.86 501,-1057.62 557.34,-1087.95 631.46,-1094.85 681.81,-1095.52"/>
+<polygon fill="#374151" stroke="#374151" points="681.84,-1099.02 691.86,-1095.57 681.88,-1092.02 681.84,-1099.02"/>
+<text text-anchor="middle" x="557" y="-1093.42" font-family="DejaVu Sans" font-size="9.00">payment + balanceAfter</text>
+</g>
+
+<g id="edge23" class="edge">
+<title>p5&#45;&gt;dE</title>
+<path fill="none" stroke="#374151" d="M441.11,-309.62C485.27,-323.33 553.99,-345.09 613,-365.62 638.57,-374.52 666.83,-385.04 690.05,-393.87"/>
+<polygon fill="#374151" stroke="#374151" points="689.07,-397.25 699.66,-397.54 691.57,-390.71 689.07,-397.25"/>
+<text text-anchor="middle" x="557" y="-368.42" font-family="DejaVu Sans" font-size="9.00">updated status</text>
+</g>
+
+<g id="edge22" class="edge">
+<title>p5&#45;&gt;dM</title>
+<path fill="none" stroke="#374151" d="M414.65,-251.35C431.87,-217.72 460.67,-173.9 501,-153.62 562.27,-122.82 643.56,-141.86 693.39,-159.18"/>
+<polygon fill="#374151" stroke="#374151" points="692.33,-162.52 702.92,-162.61 694.69,-155.93 692.33,-162.52"/>
+<text text-anchor="middle" x="557" y="-156.42" font-family="DejaVu Sans" font-size="9.00">maintenance entry</text>
+</g>
+
+<g id="edge32" class="edge">
+<title>p6&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M370.33,-179.18C346.52,-221.5 309.92,-282.4 288,-298.62 241.52,-333.01 204.79,-294.67 163,-334.62 104.69,-390.38 142.24,-435.06 105,-506.62 96.95,-522.1 85.66,-537.88 75.7,-550.53"/>
+<polygon fill="#374151" stroke="#374151" points="72.94,-548.38 69.4,-558.36 78.39,-552.77 72.94,-548.38"/>
+<text text-anchor="middle" x="225.5" y="-337.42" font-family="DejaVu Sans" font-size="9.00">request list</text>
+</g>
+
+<g id="edge29" class="edge">
+<title>p6&#45;&gt;cust</title>
+<path fill="none" stroke="#374151" d="M346.98,-126.94C328.68,-123.59 307.44,-120.27 288,-118.62 232.64,-113.93 218.35,-113.86 163,-118.62 141.39,-120.48 117.65,-124.37 97.81,-128.15"/>
+<polygon fill="#374151" stroke="#374151" points="96.97,-124.75 87.82,-130.11 98.31,-131.62 96.97,-124.75"/>
+<text text-anchor="middle" x="225.5" y="-121.42" font-family="DejaVu Sans" font-size="9.00">catalog (items, daily rates)</text>
+</g>
+
+<g id="node16" class="node">
+<title>dQ</title>
+<polyline fill="none" stroke="#374151" points="707.5,-47.62 707.5,-71.62 "/>
+<text text-anchor="start" x="685.5" y="-56.82" font-family="DejaVu Sans" font-size="11.00">D6</text>
+<text text-anchor="start" x="714.5" y="-56.82" font-family="DejaVu Sans" font-size="11.00">RentalRequest</text>
+<polyline fill="none" stroke="#374151" points="676,-44.62 803,-44.62 "/>
+<polyline fill="none" stroke="#374151" points="803,-74.62 676,-74.62 "/>
+</g>
+
+<g id="edge28" class="edge">
+<title>p6&#45;&gt;dQ</title>
+<path fill="none" stroke="#374151" d="M441.24,-122.73C459.71,-117.36 481.28,-111.37 501,-106.62 555.82,-93.43 618.41,-81.15 665.57,-72.46"/>
+<polygon fill="#374151" stroke="#374151" points="666.48,-75.85 675.69,-70.61 665.22,-68.97 666.48,-75.85"/>
+<text text-anchor="middle" x="557" y="-109.42" font-family="DejaVu Sans" font-size="9.00">NEW request</text>
+</g>
+
+<g id="edge33" class="edge">
+<title>p6&#45;&gt;dQ</title>
+<path fill="none" stroke="#374151" d="M431.34,-104.99C450.59,-90.05 475.55,-73.74 501,-65.62 554.38,-48.59 617.98,-47.95 665.92,-51.09"/>
+<polygon fill="#374151" stroke="#374151" points="665.68,-54.58 675.91,-51.82 666.19,-47.6 665.68,-54.58"/>
+<text text-anchor="middle" x="557" y="-68.42" font-family="DejaVu Sans" font-size="9.00">status change</text>
+</g>
+
+<g id="node10" class="node">
+<title>p7</title>
+<ellipse fill="none" stroke="#374151" cx="394.5" cy="-811.62" rx="48.5" ry="48.5"/>
+<text text-anchor="middle" x="394.5" y="-820.82" font-family="DejaVu Sans" font-size="11.00">7.0</text>
+<text text-anchor="middle" x="394.5" y="-808.82" font-family="DejaVu Sans" font-size="11.00">Produce</text>
+<text text-anchor="middle" x="394.5" y="-796.82" font-family="DejaVu Sans" font-size="11.00">reports</text>
+</g>
+
+<g id="edge39" class="edge">
+<title>p7&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M345.76,-812.88C295.75,-811.87 217.09,-803.43 163,-764.62 107.12,-724.54 75.34,-646.38 61.64,-604.57"/>
+<polygon fill="#374151" stroke="#374151" points="64.9,-603.26 58.54,-594.78 58.22,-605.37 64.9,-603.26"/>
+<text text-anchor="middle" x="225.5" y="-820.42" font-family="DejaVu Sans" font-size="9.00">overdue list,</text>
+<text text-anchor="middle" x="225.5" y="-810.42" font-family="DejaVu Sans" font-size="9.00">business report</text>
+</g>
+
+<g id="edge38" class="edge">
+<title>p7&#45;&gt;owner</title>
+<path fill="none" stroke="#374151" d="M355.07,-782.88C335.35,-768.5 310.74,-751.11 288,-736.62 234.12,-702.29 206.43,-712.48 163,-665.62 121.92,-621.29 135.94,-594.54 105,-542.62 95.94,-527.42 84.37,-511.45 74.49,-498.61"/>
+<polygon fill="#374151" stroke="#374151" points="77.2,-496.39 68.29,-490.67 71.68,-500.7 77.2,-496.39"/>
+<text text-anchor="middle" x="225.5" y="-749.42" font-family="DejaVu Sans" font-size="9.00">business report,</text>
+<text text-anchor="middle" x="225.5" y="-739.42" font-family="DejaVu Sans" font-size="9.00">overdue list</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>dE&#45;&gt;p2</title>
+<path fill="none" stroke="#374151" d="M686.88,-407.18C636.66,-404.2 559.57,-405.95 501,-435.62 484.03,-444.22 454.55,-478.05 431.05,-507.29"/>
+<polygon fill="#374151" stroke="#374151" points="428.09,-505.39 424.6,-515.39 433.57,-509.75 428.09,-505.39"/>
+<text text-anchor="middle" x="557" y="-438.42" font-family="DejaVu Sans" font-size="9.00">equipment status</text>
+</g>
+
+<g id="edge24" class="edge">
+<title>dE&#45;&gt;p5</title>
+<path fill="none" stroke="#374151" d="M725.32,-397.25C704.29,-373.94 660.61,-330.39 613,-311.62 561.7,-291.4 498.36,-289.01 453.3,-290.7"/>
+<polygon fill="#374151" stroke="#374151" points="452.94,-287.22 443.11,-291.17 453.26,-294.21 452.94,-287.22"/>
+<text text-anchor="middle" x="557" y="-314.42" font-family="DejaVu Sans" font-size="9.00">current status</text>
+</g>
+
+<g id="edge27" class="edge">
+<title>dE&#45;&gt;p6</title>
+<path fill="none" stroke="#374151" d="M727.79,-397.61C707.69,-370.2 661.89,-311.31 613,-272.62 568.55,-237.45 549.07,-241.65 501,-211.62 481.17,-199.23 460.02,-184.52 441.92,-171.43"/>
+<polygon fill="#374151" stroke="#374151" points="443.97,-168.59 433.82,-165.54 439.85,-174.25 443.97,-168.59"/>
+<text text-anchor="middle" x="557" y="-275.42" font-family="DejaVu Sans" font-size="9.00">items + daily rates</text>
+</g>
+
+<g id="edge36" class="edge">
+<title>dE&#45;&gt;p7</title>
+<path fill="none" stroke="#374151" d="M727.5,-427.99C707.6,-454.68 663.05,-509.72 613,-540.62 568.51,-568.09 538.27,-539.95 501,-576.62 443.8,-632.91 480.25,-676.54 443,-747.62 439.69,-753.94 435.78,-760.31 431.66,-766.46"/>
+<polygon fill="#374151" stroke="#374151" points="428.78,-764.46 425.93,-774.67 434.52,-768.47 428.78,-764.46"/>
+<text text-anchor="middle" x="557" y="-579.42" font-family="DejaVu Sans" font-size="9.00">equipment</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>dC&#45;&gt;p2</title>
+<path fill="none" stroke="#374151" d="M699.67,-937.54C674.96,-928.08 642.23,-915.79 613,-905.62 563.61,-888.45 536.39,-908.11 501,-869.62 423.51,-785.34 490.63,-722.74 443,-618.62 439.96,-611.98 436.18,-605.34 432.1,-598.98"/>
+<polygon fill="#374151" stroke="#374151" points="434.87,-596.84 426.37,-590.51 429.07,-600.76 434.87,-596.84"/>
+<text text-anchor="middle" x="557" y="-908.42" font-family="DejaVu Sans" font-size="9.00">customer record</text>
+</g>
+
+<g id="edge37" class="edge">
+<title>dC&#45;&gt;p7</title>
+<path fill="none" stroke="#374151" d="M693.48,-967.73C643.34,-981.73 561.41,-995.95 501,-963.62 460.03,-941.69 469.6,-914.73 443,-876.62 438.87,-870.71 434.48,-864.55 430.1,-858.47"/>
+<polygon fill="#374151" stroke="#374151" points="432.86,-856.31 424.16,-850.27 427.19,-860.42 432.86,-856.31"/>
+<text text-anchor="middle" x="557" y="-985.42" font-family="DejaVu Sans" font-size="9.00">customer contact</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>dR&#45;&gt;p3</title>
+<path fill="none" stroke="#374151" d="M715.19,-726.52C690.54,-711.01 650.15,-686.9 613,-670.62 565.11,-649.64 539.23,-670.29 501,-634.62 450.24,-587.28 476.63,-550.34 443,-489.62 439.51,-483.32 435.5,-476.92 431.31,-470.71"/>
+<polygon fill="#374151" stroke="#374151" points="434.12,-468.62 425.54,-462.4 428.37,-472.61 434.12,-468.62"/>
+<text text-anchor="middle" x="557" y="-673.42" font-family="DejaVu Sans" font-size="9.00">active rental</text>
+</g>
+
+<g id="edge17" class="edge">
+<title>dR&#45;&gt;p4</title>
+<path fill="none" stroke="#374151" d="M713.99,-756.7C689.04,-771.76 649.03,-795.12 613,-812.62 564.6,-836.14 547.56,-831.64 501,-858.62 479.59,-871.03 457.71,-887.33 439.46,-902.13"/>
+<polygon fill="#374151" stroke="#374151" points="436.85,-899.75 431.35,-908.81 441.29,-905.16 436.85,-899.75"/>
+<text text-anchor="middle" x="557" y="-861.42" font-family="DejaVu Sans" font-size="9.00">agreed charge</text>
+</g>
+
+<g id="edge25" class="edge">
+<title>dR&#45;&gt;p5</title>
+<path fill="none" stroke="#374151" d="M726.23,-726.32C705.45,-701.37 660.92,-651.88 613,-623.62 567.96,-597.06 536.83,-625.7 501,-587.62 429.64,-511.79 487.41,-454.81 443,-360.62 439.89,-354.02 436.06,-347.4 431.95,-341.05"/>
+<polygon fill="#374151" stroke="#374151" points="434.72,-338.9 426.21,-332.59 428.93,-342.83 434.72,-338.9"/>
+<text text-anchor="middle" x="557" y="-626.42" font-family="DejaVu Sans" font-size="9.00">active rental check</text>
+</g>
+
+<g id="edge34" class="edge">
+<title>dR&#45;&gt;p7</title>
+<path fill="none" stroke="#374151" d="M698.34,-753.61C673.84,-760.65 641.78,-769.36 613,-775.62 559.05,-787.36 496.83,-797.31 452.8,-803.75"/>
+<polygon fill="#374151" stroke="#374151" points="452.25,-800.29 442.85,-805.19 453.25,-807.22 452.25,-800.29"/>
+<text text-anchor="middle" x="557" y="-797.42" font-family="DejaVu Sans" font-size="9.00">rentals</text>
+</g>
+
+<g id="edge18" class="edge">
+<title>dP&#45;&gt;p4</title>
+<path fill="none" stroke="#374151" d="M694.28,-1108.66C644.14,-1122.9 561.51,-1137.64 501,-1104.62 458.95,-1081.67 431.15,-1033.98 414.7,-995.92"/>
+<polygon fill="#374151" stroke="#374151" points="417.84,-994.35 410.76,-986.47 411.38,-997.05 417.84,-994.35"/>
+<text text-anchor="middle" x="557" y="-1126.42" font-family="DejaVu Sans" font-size="9.00">payments to date</text>
+</g>
+
+<g id="edge35" class="edge">
+<title>dP&#45;&gt;p7</title>
+<path fill="none" stroke="#374151" d="M699,-1078.58C632.45,-1053.19 504.82,-1004.2 501,-1000.62 456.62,-959.01 473.98,-928.98 443,-876.62 439.33,-870.42 435.21,-864.08 430.97,-857.91"/>
+<polygon fill="#374151" stroke="#374151" points="433.77,-855.79 425.15,-849.63 428.04,-859.82 433.77,-855.79"/>
+<text text-anchor="middle" x="557" y="-1045.42" font-family="DejaVu Sans" font-size="9.00">payments</text>
+</g>
+
+<g id="edge31" class="edge">
+<title>dQ&#45;&gt;p6</title>
+<path fill="none" stroke="#374151" d="M712.67,-44.61C667.69,-20.58 572.92,20.62 501,-12.62 468.36,-27.71 442.1,-58.43 423.95,-85.52"/>
+<polygon fill="#374151" stroke="#374151" points="420.85,-83.86 418.34,-94.16 426.72,-87.67 420.85,-83.86"/>
+<text text-anchor="middle" x="557" y="-15.42" font-family="DejaVu Sans" font-size="9.00">requests</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+
+
+<svg width="2597pt" height="673pt"
+ viewBox="0.00 0.00 935.00 242.27" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(2.78 2.78) rotate(0) translate(4 238.27)">
+<title>DFD0</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-238.27 931,-238.27 931,4 -4,4"/>
+<text text-anchor="middle" x="463.5" y="-217.47" font-family="DejaVu Sans" font-size="16.00">EquRental &#45; Context Diagram (DFD Level 0, Yourdon/DeMarco)</text>
+
+<g id="node1" class="node">
+<title>clerk</title>
+<polygon fill="none" stroke="#374151" points="89,-147.27 0,-147.27 0,-111.27 89,-111.27 89,-147.27"/>
+<text text-anchor="middle" x="44.5" y="-126.17" font-family="DejaVu Sans" font-size="12.00">Rental Clerk</text>
+</g>
+
+<g id="node4" class="node">
+<title>sys</title>
+<ellipse fill="none" stroke="#374151" cx="452" cy="-129.27" rx="72" ry="72"/>
+<text text-anchor="middle" x="452" y="-139.17" font-family="DejaVu Sans" font-size="12.00">0</text>
+<text text-anchor="middle" x="452" y="-126.17" font-family="DejaVu Sans" font-size="12.00">EquRental</text>
+<text text-anchor="middle" x="452" y="-113.17" font-family="DejaVu Sans" font-size="12.00">System</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>clerk&#45;&gt;sys</title>
+<path fill="none" stroke="#374151" d="M89.08,-134.58C112.44,-137.17 141.75,-139.99 168,-141.27 227.04,-144.15 241.94,-143.63 301,-141.27 323.41,-140.37 347.66,-138.73 369.99,-136.94"/>
+<polygon fill="#374151" stroke="#374151" points="370.43,-140.42 380.11,-136.11 369.85,-133.44 370.43,-140.42"/>
+<text text-anchor="middle" x="234.5" y="-200.27" font-family="DejaVu Sans" font-size="10.00">customer / equipment data</text>
+<text text-anchor="middle" x="234.5" y="-189.27" font-family="DejaVu Sans" font-size="10.00">rental details</text>
+<text text-anchor="middle" x="234.5" y="-178.27" font-family="DejaVu Sans" font-size="10.00">return details</text>
+<text text-anchor="middle" x="234.5" y="-167.27" font-family="DejaVu Sans" font-size="10.00">payment details</text>
+<text text-anchor="middle" x="234.5" y="-156.27" font-family="DejaVu Sans" font-size="10.00">availability query</text>
+<text text-anchor="middle" x="234.5" y="-145.27" font-family="DejaVu Sans" font-size="10.00">request status update</text>
+</g>
+
+<g id="node2" class="node">
+<title>owner</title>
+<polygon fill="none" stroke="#374151" points="927,-204.27 815,-204.27 815,-168.27 927,-168.27 927,-204.27"/>
+<text text-anchor="middle" x="871" y="-183.17" font-family="DejaVu Sans" font-size="12.00">Business Owner</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>owner&#45;&gt;sys</title>
+<path fill="none" stroke="#374151" d="M814.73,-175.03C790.62,-170.37 761.98,-165.16 736,-161.27 668.07,-151.11 590.54,-142.55 533.82,-136.85"/>
+<polygon fill="#374151" stroke="#374151" points="534.14,-133.36 523.84,-135.85 533.44,-140.33 534.14,-133.36"/>
+<text text-anchor="middle" x="669.5" y="-164.27" font-family="DejaVu Sans" font-size="10.00">maintenance command</text>
+</g>
+
+<g id="node3" class="node">
+<title>cust</title>
+<polygon fill="none" stroke="#374151" points="908.5,-90.27 833.5,-90.27 833.5,-54.27 908.5,-54.27 908.5,-90.27"/>
+<text text-anchor="middle" x="871" y="-69.17" font-family="DejaVu Sans" font-size="12.00">Customer</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>cust&#45;&gt;sys</title>
+<path fill="none" stroke="#374151" d="M839.6,-54.18C813.23,-39.61 773.51,-20.28 736,-12.27 678.19,0.08 658.9,6.95 603,-12.27 568.46,-24.15 535.77,-47.59 509.78,-70.4"/>
+<polygon fill="#374151" stroke="#374151" points="507.39,-67.84 502.28,-77.12 512.07,-73.05 507.39,-67.84"/>
+<text text-anchor="middle" x="669.5" y="-26.27" font-family="DejaVu Sans" font-size="10.00">catalog query</text>
+<text text-anchor="middle" x="669.5" y="-15.27" font-family="DejaVu Sans" font-size="10.00">rental inquiry</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>sys&#45;&gt;clerk</title>
+<path fill="none" stroke="#374151" d="M391.18,-90.29C364.69,-75.25 332.44,-59.87 301,-52.27 243.54,-38.38 224.8,-35.9 168,-52.27 132.59,-62.47 97.54,-86.27 74.06,-104.73"/>
+<polygon fill="#374151" stroke="#374151" points="71.85,-102.01 66.25,-111 76.24,-107.46 71.85,-102.01"/>
+<text text-anchor="middle" x="234.5" y="-121.27" font-family="DejaVu Sans" font-size="10.00">available equipment</text>
+<text text-anchor="middle" x="234.5" y="-110.27" font-family="DejaVu Sans" font-size="10.00">rental confirmation</text>
+<text text-anchor="middle" x="234.5" y="-99.27" font-family="DejaVu Sans" font-size="10.00">return confirmation</text>
+<text text-anchor="middle" x="234.5" y="-88.27" font-family="DejaVu Sans" font-size="10.00">receipt</text>
+<text text-anchor="middle" x="234.5" y="-77.27" font-family="DejaVu Sans" font-size="10.00">overdue list</text>
+<text text-anchor="middle" x="234.5" y="-66.27" font-family="DejaVu Sans" font-size="10.00">business report</text>
+<text text-anchor="middle" x="234.5" y="-55.27" font-family="DejaVu Sans" font-size="10.00">request list</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>sys&#45;&gt;owner</title>
+<path fill="none" stroke="#374151" d="M520.11,-153.25C545.72,-161.38 575.39,-169.58 603,-174.27 671.12,-185.84 750.33,-188.01 804.68,-187.8"/>
+<polygon fill="#374151" stroke="#374151" points="804.89,-191.3 814.87,-187.73 804.84,-184.3 804.89,-191.3"/>
+<text text-anchor="middle" x="669.5" y="-200.27" font-family="DejaVu Sans" font-size="10.00">business report</text>
+<text text-anchor="middle" x="669.5" y="-189.27" font-family="DejaVu Sans" font-size="10.00">overdue list</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>sys&#45;&gt;cust</title>
+<path fill="none" stroke="#374151" d="M523.74,-119.6C609.12,-107.93 750.28,-88.63 823.19,-78.67"/>
+<polygon fill="#374151" stroke="#374151" points="824,-82.09 833.44,-77.27 823.06,-75.15 824,-82.09"/>
+<text text-anchor="middle" x="669.5" y="-110.27" font-family="DejaVu Sans" font-size="10.00">catalog (items, daily rates)</text>
+</g>
+</g>
+</svg>

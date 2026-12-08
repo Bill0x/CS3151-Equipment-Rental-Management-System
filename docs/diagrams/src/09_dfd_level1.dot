@@ -1,0 +1,30 @@
+digraph DFD1 {
+  rankdir=LR; dpi=200; fontname="DejaVu Sans"; nodesep=0.45; ranksep=1.6; bgcolor=white; newrank=true;
+  labelloc=t; label="EquRental - DFD Level 1 (Yourdon/DeMarco), balanced with Level 0"; fontsize=16;
+  node [fontname="DejaVu Sans", fontsize=11, color="#374151"]; edge [fontname="DejaVu Sans", fontsize=9, color="#374151"];
+  node [shape=box]; clerk [label="Rental Clerk"]; owner [label="Business Owner"]; cust [label="Customer"];
+  node [shape=circle, width=1.35, fixedsize=true];
+  p1 [label="1.0\nMaintain\nrecords"]; p2 [label="2.0\nRent\nequipment"]; p3 [label="3.0\nReturn\nequipment"];
+  p4 [label="4.0\nRecord\npayment"]; p5 [label="5.0\nTrack\nmaintenance"]; p6 [label="6.0\nHandle catalog\nand requests"]; p7 [label="7.0\nProduce\nreports"];
+  node [shape=plain, fixedsize=false];
+  dE [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D1</td><td>Equipment</td></tr></table>>];
+  dC [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D2</td><td>Customer</td></tr></table>>];
+  dR [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D3</td><td>Rental</td></tr></table>>];
+  dP [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D4</td><td>Payment</td></tr></table>>];
+  dM [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D5</td><td>MaintenanceLog</td></tr></table>>];
+  dQ [label=<<table border="1" sides="TB" cellborder="0" cellpadding="5"><tr><td border="1" sides="R">D6</td><td>RentalRequest</td></tr></table>>];
+  {rank=same; clerk; owner; cust;}
+  {rank=same; p1; p2; p3; p4; p5; p6; p7;}
+  {rank=same; dE; dC; dR; dP; dM; dQ;}
+  clerk -> p1 [label="customer / equipment data"]; p1 -> dC [label="customer record"]; p1 -> dE [label="equipment record"];
+  clerk -> p2 [label="rental details,\navailability query"]; dE -> p2 [label="equipment status"]; dC -> p2 [label="customer record"];
+  p2 -> dR [label="new ACTIVE rental"]; p2 -> dE [label="RENTED status"]; p2 -> clerk [label="available equipment,\nrental confirmation"];
+  clerk -> p3 [label="return details"]; dR -> p3 [label="active rental"]; p3 -> dR [label="RETURNED rental"];
+  p3 -> dE [label="updated status"]; p3 -> dM [label="maintenance entry"]; p3 -> clerk [label="return confirmation"];
+  clerk -> p4 [label="payment details"]; dR -> p4 [label="agreed charge"]; dP -> p4 [label="payments to date"];
+  p4 -> dP [label="payment + balanceAfter"]; p4 -> clerk [label="receipt"];
+  owner -> p5 [label="maintenance command"]; p5 -> dM [label="maintenance entry"]; p5 -> dE [label="updated status"]; dE -> p5 [label="current status"]; dR -> p5 [label="active rental check"];
+  cust -> p6 [label="catalog query,\nrental inquiry"]; dE -> p6 [label="items + daily rates"]; p6 -> dQ [label="NEW request"]; p6 -> cust [label="catalog (items, daily rates)"]; clerk -> p6 [label="request status update"]; dQ -> p6 [label="requests"]; p6 -> clerk [label="request list"]; p6 -> dQ [label="status change"];
+  dR -> p7 [label="rentals"]; dP -> p7 [label="payments"]; dE -> p7 [label="equipment"]; dC -> p7 [label="customer contact"];
+  p7 -> owner [label="business report,\noverdue list"]; p7 -> clerk [label="overdue list,\nbusiness report"];
+}

@@ -1,0 +1,35 @@
+@startuml 05_ssd_uc2
+!include style.iuml
+hide footbox
+title EquRental - UML System Sequence Diagram: UC-2 Return Equipment
+actor "Rental Clerk" as Clerk
+participant ":EquRental System" as Sys
+Clerk -> Sys : openRental(rentalId)
+activate Sys
+Sys --> Clerk : rental details (customer, equipment, due date, balance)
+deactivate Sys
+loop until data valid
+  Clerk -> Sys : returnEquipment(rentalId, returnedAt, condition)
+  activate Sys
+  alt rental not ACTIVE (duplicate return)
+    Sys --> Clerk : error DUPLICATE_RETURN
+  else returnedAt <= startAt or > now + 5 min
+    Sys --> Clerk : error INVALID_RETURN_DATE
+  else condition not GOOD / NEEDS_MAINTENANCE
+    Sys --> Clerk : error INVALID_CONDITION
+  else valid
+    Sys -> Sys : close rental and set equipment status\n(one transaction)
+    opt condition = NEEDS_MAINTENANCE
+      Sys -> Sys : create MaintenanceLog(source = RETURN)
+    end
+    Sys --> Clerk : rental RETURNED, equipment status, remaining balance
+  end
+  deactivate Sys
+end
+opt remaining balance > 0  (<<extend>> UC-5)
+  Clerk -> Sys : recordPayment(rentalId, amount, method)
+  activate Sys
+  Sys --> Clerk : receipt (payment ID, balanceAfter)
+  deactivate Sys
+end
+@enduml

@@ -1,0 +1,48 @@
+@startuml 06_activity_uc2
+!include style.iuml
+title EquRental - UML Activity Diagram: UC-2 Return Equipment
+|Rental Clerk|
+start
+:Look up active rental by rental ID or equipment ID;
+|EquRental System|
+if () then ([active rental found])
+  :Display rental details (customer, equipment, due date, balance);
+  if () then ([due time passed])
+    :Show rental as overdue (derived from dueAt);
+  else ([not overdue])
+  endif
+else ([no active rental])
+  :Show "No active rental found";
+  stop
+endif
+|Rental Clerk|
+repeat
+  fork
+    :Enter actual return date/time;
+  fork again
+    :Inspect equipment and record condition;
+  end fork
+  :Confirm return;
+  |EquRental System|
+  :Validate return data (ER-06);
+backward :Show field error message;
+repeat while () is ([invalid]) not ([valid])
+fork
+  :Close rental (status = RETURNED);
+fork again
+  if () then ([condition = GOOD])
+    :Set equipment status = AVAILABLE;
+  else ([condition = NEEDS_MAINTENANCE])
+    :Set status = MAINTENANCE and open MaintenanceLog;
+  endif
+end fork
+:Commit both changes in one transaction (ER-07);
+if () then ([outstanding balance > 0])
+  |Rental Clerk|
+  :Record payment (UC-5, extends UC-2);
+else ([balance = 0])
+endif
+|EquRental System|
+:Display return confirmation, equipment status and balance;
+stop
+@enduml
