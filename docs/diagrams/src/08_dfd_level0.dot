@@ -1,0 +1,13 @@
+digraph DFD0 {
+  rankdir=LR; dpi=200; fontname="DejaVu Sans"; nodesep=0.7; ranksep=2.2; bgcolor=white;
+  labelloc=t; label="EquRental - Context Diagram (DFD Level 0, Yourdon/DeMarco)"; fontsize=16;
+  node [fontname="DejaVu Sans", fontsize=12, color="#374151"]; edge [fontname="DejaVu Sans", fontsize=10, color="#374151"];
+  clerk [shape=box, label="Rental Clerk"]; owner [shape=box, label="Business Owner"]; cust [shape=box, label="Customer"];
+  sys [shape=circle, width=2.0, fixedsize=true, label="0\nEquRental\nSystem"];
+  clerk -> sys [label="customer / equipment data\nrental details\nreturn details\npayment details\navailability query\nrequest status update"];
+  sys -> clerk [label="available equipment\nrental confirmation\nreturn confirmation\nreceipt\noverdue list\nbusiness report\nrequest list"];
+  owner -> sys [label="maintenance command"];
+  sys -> owner [label="business report\noverdue list"];
+  cust -> sys [label="catalog query\nrental inquiry"];
+  sys -> cust [label="catalog (items, daily rates)"];
+}

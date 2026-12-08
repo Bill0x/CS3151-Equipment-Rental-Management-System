@@ -1,0 +1,44 @@
+@startuml 01_use_case
+!include style.iuml
+left to right direction
+title EquRental - UML Use Case Diagram (UML 2.5)
+actor "Rental Clerk" as Clerk
+actor "Business Owner" as Owner
+actor "Customer\n(unauthenticated)" as Customer
+Owner -|> Clerk
+rectangle "EquRental" {
+  usecase UC1 as "UC-1 Rent Equipment
+  --
+  extension points
+  payment at pickup"
+  usecase UC2 as "UC-2 Return Equipment
+  --
+  extension points
+  outstanding balance"
+  usecase "UC-3 Search Available Equipment" as UC3
+  usecase "UC-4 Verify Equipment Availability" as UC4
+  usecase "UC-5 Record Payment" as UC5
+  usecase "UC-6 Manage Customer Records" as UC6
+  usecase "UC-7 Manage Equipment Records" as UC7
+  usecase "UC-8 View Overdue Rentals" as UC8
+  usecase "UC-9 Update Maintenance Status" as UC9
+  usecase "UC-10 Browse Equipment Catalog" as UC10
+  usecase "UC-11 Submit Rental Request" as UC11
+  usecase "UC-12 View Business Reports" as UC12
+}
+Clerk -- UC1
+Clerk -- UC2
+Clerk -- UC3
+Clerk -- UC5
+Clerk -- UC6
+Clerk -- UC7
+Clerk -- UC8
+Clerk -- UC12
+Owner -- UC9
+Customer -- UC10
+Customer -- UC11
+UC1 ..> UC4 : <<include>>
+UC5 ..> UC1 : <<extend>>\n(payment at pickup)
+UC5 ..> UC2 : <<extend>>\n(outstanding balance > 0)
+note "Won't-have UC-13 Send Overdue Reminders and UC-14 Pay Online by Card\n(and their SMS / card-gateway secondary actors) are out of scope." as N1
+@enduml
