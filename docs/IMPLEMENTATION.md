@@ -2,7 +2,7 @@
 
 Course project for Effat University, CS 3151, Group 8. This document describes the code that is in the repository, not a planned design.
 
-> **Repository status.** This document describes the full application as built and walked through on 8 December 2026. The version of the code in this repository contains the data layer, repositories, services, server actions, authentication, the public catalog (`/`) and the sign-in page (`/login`), plus the staff shell layout in `src/app/(staff)/layout.tsx`. The staff pages under `src/app/(staff)/` (dashboard, equipment, customers, rentals, overdue, payments, maintenance, requests, reports, settings) are not in this repository yet, so those screens cannot be opened from a fresh clone. Everything below that refers to staff screens describes the intended and previously demonstrated behaviour.
+> **Repository status.** This document describes the application in the repository. It includes the data layer, repositories, services, server actions, authentication, the public catalog (`/`), the sign-in page (`/login`), and the staff pages under `src/app/(staff)/`: dashboard, equipment, customers, rentals, overdue, payments, maintenance, requests, reports, and settings. Pages call services. Services apply the business rules. Repositories are the only modules that talk to Prisma.
 
 ## Stack
 
@@ -199,5 +199,5 @@ One test, "completes one create and one return locally in under three seconds", 
 - Available search loads the matching status from SQLite and filters the text in the repository. That is comfortable for this catalog size.
 - Receipts print through the browser print dialog.
 - The production build warns about unused `jose` compression helpers in the Edge middleware bundle.
-- On 8 December 2026 the local app was walked through in the browser: owner sign-in, available search, rental `RNT-10009` for `GEN-001`, rejection of a second rental of that generator, receipt `PAY-10006` for SAR 200 with SAR 250 remaining, return as needs maintenance, completion of that maintenance, Arabic right-to-left layout, a 390px-wide viewport with the mobile menu, an empty search state, and a clerk session that can view maintenance without status buttons. There is no Playwright suite. `npm run db:seed` restores the original demo rows after that walkthrough.
+- The staff desk was walked through in the browser: owner sign-in, available search, a rental of `GEN-001`, rejection of a second rental of that generator, a receipt for a partial payment with the remaining balance, return as needs maintenance, completion of that maintenance, Arabic right-to-left layout, a 390px-wide viewport with the mobile menu, an empty search state, and a clerk session that can view maintenance without status buttons. There is no Playwright suite in this repository. `npm run db:seed` restores the original demo rows after that walkthrough.
 - Changing the app secret in `.env` signs out existing sessions. The demo value must be replaced outside a classroom machine.

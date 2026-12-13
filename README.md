@@ -4,7 +4,7 @@ A bilingual (English / Arabic) equipment rental management system for small and 
 
 This is the CS 3151 Software Engineering final project of **Group 8** at Effat University. All people, companies and phone numbers in the demo data are synthetic.
 
-> **Project status.** The data layer, services, business rules, server actions, authentication, public catalog and sign-in page are implemented and tested. The staff screens (dashboard, equipment, customers, rentals, overdue, payments, maintenance, requests, reports and settings) are **not implemented in this repository yet**: only the staff shell layout, `src/app/(staff)/layout.tsx`, exists. After signing in, the redirect to `/dashboard` therefore shows the not-found page until those pages are added.
+> **Project status.** The data layer, services, business rules, server actions, authentication, public catalog, sign-in page, and staff screens are implemented and tested. Staff routes live under `src/app/(staff)/`: dashboard, equipment, customers, rentals, overdue, payments, maintenance, requests, reports, and settings. Signing in as Owner or Clerk opens `/dashboard`.
 
 ## Contents
 
@@ -35,7 +35,7 @@ Implemented in the code base:
 - **Roles and security**: Owner and Clerk roles, bcrypt password hashes, signed 12-hour session cookies, and a role that is always read from the database rather than trusted from the cookie.
 - **Bilingual UI**: English and Arabic (right to left) dictionary with a language switch; money is stored as integer halalas.
 
-Not implemented yet: the staff pages listed above, SMS or e-mail reminders, automatic late fees, online payment and customer accounts. See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the limitations.
+Not implemented: SMS or e-mail reminders, automatic late fees, online payment and customer accounts. See [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) for the limitations.
 
 ## Screenshots
 
@@ -43,7 +43,7 @@ Not implemented yet: the staff pages listed above, SMS or e-mail reminders, auto
 | --- | --- |
 | ![Public equipment catalog](docs/screenshots/public-catalog.png) | ![Staff dashboard](docs/screenshots/dashboard.png) |
 
-The dashboard screenshot was taken from the team's demo build. The staff pages are not part of this repository yet (see the status note above).
+The dashboard screenshot shows the staff desk after sign-in: fleet totals and the available-equipment search.
 
 ## Tech stack
 
@@ -88,7 +88,7 @@ Demo accounts (also shown on the sign-in screen):
 | Owner | `owner@example.com` | `Owner#3151` |
 | Rental clerk | `clerk@example.com` | `Clerk#3151` |
 
-The Owner can do everything a Clerk can and is the only role that can start or finish maintenance. Because the staff pages are not in this repository yet, the full rent, return and pay walk-through is covered by the automated tests rather than by screens.
+The Owner can do everything a Clerk can and is the only role that can start or finish maintenance. After signing in, the desk walk-through is: rent an available item (for example `GEN-001`), record a payment and open its receipt, return the item, and, as Owner, complete maintenance. A Clerk can open Maintenance but cannot change status.
 
 `npm run setup` seeds 20 equipment items, 8 customers, active and returned rentals (two of them overdue), payments and one catalog request. `npm run db:seed` restores that data at any time.
 
@@ -112,7 +112,7 @@ The Owner can do everything a Clerk can and is the only role that can start or f
 .
 ├── prisma/                 Schema, SQL migration (with CHECK constraints and a partial unique index), seed
 ├── src/
-│   ├── app/                Next.js routes: public catalog, login, staff layout
+│   ├── app/                Next.js routes: public catalog, login, and staff pages
 │   ├── actions/            Server actions (thin adapters that call services)
 │   ├── services/           Business rules and authorization
 │   ├── repositories/       Prisma access, one class per aggregate

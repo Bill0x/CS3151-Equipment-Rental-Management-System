@@ -81,7 +81,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 print:bg-white">
       {open ? (
         <button
           type="button"
@@ -93,7 +93,7 @@ export function AppShell({
       <aside
         className={cn(
           "no-print fixed inset-y-0 start-0 z-40 flex w-64 flex-col border-e border-slate-200 bg-white transition-transform lg:translate-x-0",
-          open ? "translate-x-0" : "ltr:-translate-x-full rtl:translate-x-full",
+          open ? "max-lg:translate-x-0" : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full",
         )}
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-4">
@@ -127,7 +127,7 @@ export function AppShell({
           </form>
         </div>
       </aside>
-      <div className="lg:ps-64">
+      <div className="print:ps-0 lg:ps-64">
         <header className="no-print sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4">
           <button type="button" className="lg:hidden" onClick={() => setOpen(true)} aria-label={dict.nav.dashboard}>
             <Menu className="h-5 w-5" />

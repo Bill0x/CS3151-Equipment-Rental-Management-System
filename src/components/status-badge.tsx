@@ -1,5 +1,9 @@
-import type { Dictionary } from "@/lib/i18n/dictionary";
+import type { Dictionary, Locale } from "@/lib/i18n/dictionary";
 import { Badge } from "@/components/ui";
+
+export function itemName(item: { name: string; nameAr?: string | null }, locale: Locale): string {
+  return locale === "ar" && item.nameAr ? item.nameAr : item.name;
+}
 
 export function typeLabel(type: string, dict: Dictionary): string {
   const types: Record<string, string> = dict.types;
@@ -51,4 +55,19 @@ export function balanceTone(outstanding: number, agreed: number): "paid" | "part
   if (outstanding <= 0) return "paid";
   if (outstanding < agreed) return "partial";
   return "unpaid";
+}
+
+export function BalanceBadge({
+  outstanding,
+  agreed,
+  dict,
+}: {
+  outstanding: number;
+  agreed: number;
+  dict: Dictionary;
+}) {
+  const tone = balanceTone(outstanding, agreed);
+  if (tone === "paid") return <Badge tone="green">{dict.status.paid}</Badge>;
+  if (tone === "partial") return <Badge tone="amber">{dict.status.partial}</Badge>;
+  return <Badge tone="red">{dict.status.unpaid}</Badge>;
 }
